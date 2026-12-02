@@ -357,7 +357,8 @@
         html[data-theme="light"] #calendarModal,
         html[data-theme="light"] #aiMenu,
         html[data-theme="light"] #announcementDialog,
-        html[data-theme="light"] #commentsDialog {
+        html[data-theme="light"] #commentsDialog,
+        html[data-theme="light"] #allergenDialog {
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 251, 255, 0.78) 100%) !important;
             backdrop-filter: blur(36px) saturate(200%) !important;
             -webkit-backdrop-filter: blur(36px) saturate(200%) !important;
@@ -371,9 +372,41 @@
         html[data-theme="light"] #annDialogHeader,
         html[data-theme="light"] #annDialogFooter,
         html[data-theme="light"] #commentsDialogHeader,
-        html[data-theme="light"] #commentForm {
+        html[data-theme="light"] #commentForm,
+        html[data-theme="light"] #allergenDialogHeader,
+        html[data-theme="light"] #allergenDialogFooter {
             background: rgba(255, 255, 255, 0.65) !important;
             border-color: rgba(15, 23, 42, 0.08) !important;
+        }
+
+        html[data-theme="light"] .allergen-chip {
+            background: rgba(245, 158, 11, 0.14) !important;
+            border-color: rgba(217, 119, 6, 0.30) !important;
+            color: #92400e !important;
+        }
+        html[data-theme="light"] .allergen-chip:hover {
+            background: rgba(245, 158, 11, 0.24) !important;
+        }
+        html[data-theme="light"] .allergen-chip-num {
+            background: rgba(217, 119, 6, 0.20) !important;
+            color: #78350f !important;
+        }
+        html[data-theme="light"] .allergen-none-chip {
+            background: rgba(16, 185, 129, 0.12) !important;
+            border-color: rgba(5, 150, 105, 0.26) !important;
+            color: #065f46 !important;
+        }
+        html[data-theme="light"] .allergen-row {
+            background: rgba(255, 255, 255, 0.68) !important;
+            border-color: rgba(15, 23, 42, 0.08) !important;
+        }
+        html[data-theme="light"] .allergen-row.is-highlighted {
+            background: rgba(245, 158, 11, 0.16) !important;
+            border-color: rgba(217, 119, 6, 0.45) !important;
+        }
+        html[data-theme="light"] .allergen-note-box {
+            background: rgba(15, 23, 42, 0.04) !important;
+            border-color: rgba(15, 23, 42, 0.10) !important;
         }
 
         html[data-theme="light"] #openCommentsBtn,
@@ -885,7 +918,10 @@
 
                     <div class="mt-3 flex flex-wrap justify-between items-center gap-2 text-[11px] text-textMuted">
                         <span><i class="fa-regular fa-clock mr-1" aria-hidden="true"></i>Son Güncelleme: <strong id="lastUpdateSpan" class="text-textSecondary font-medium">Güncelleniyor...</strong></span>
-                        <span class="hidden sm:inline">İçindekiler için yemeğe dokunun</span>
+                        <button type="button" id="openAllergensBtn" class="inline-flex items-center gap-1.5 text-textSecondary hover:text-white transition font-medium">
+                            <i class="fa-solid fa-circle-info text-amber-400 text-[11px]" aria-hidden="true"></i>
+                            <span>Alerjen Listesi (1–14)</span>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -1187,6 +1223,45 @@
         </div>
     </dialog>
 
+    <!-- Native Modal Dialog: Allergen Legend (1–14) -->
+    <dialog id="allergenDialog" closedby="any" aria-labelledby="allergenDialogTitle" class="m-auto w-[calc(100%-1.25rem)] max-w-xl max-h-[85dvh] rounded-[24px] sm:rounded-[28px] bg-[#030305] text-textMain border border-white/[0.14] shadow-2xl p-0 overflow-hidden">
+        <div class="flex flex-col max-h-[85dvh]">
+            <div id="allergenDialogHeader" class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/[0.08] bg-black/90 backdrop-blur-xl flex items-start justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">Türk Gıda Kodeksi</span>
+                        <span class="text-[11px] sm:text-xs text-textMuted">1–14 Kodları</span>
+                    </div>
+                    <h2 id="allergenDialogTitle" class="text-sm sm:text-lg font-bold text-white leading-snug">Alerjen Listesi</h2>
+                </div>
+                <form method="dialog" class="shrink-0">
+                    <button type="submit" autofocus aria-label="Alerjen listesi penceresini kapat" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-textSecondary hover:text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="allergenDialogBody" class="px-4 sm:px-6 py-4 overflow-y-auto space-y-3">
+                <div class="allergen-note-box rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 text-[11px] sm:text-xs text-textSecondary leading-relaxed">
+                    Yemeklerdeki numaralar Türk Gıda Kodeksi kapsamında alerjiye veya intoleransa neden olabilen madde ve ürünleri gösterir. <strong class="text-white">"Alerjen yok"</strong> etiketi, alerjen içermediği doğrulanan yemekleri belirtir.
+                </div>
+
+                <ul id="allergenLegendList" class="space-y-2"></ul>
+
+                <p class="text-[11px] text-textMuted leading-relaxed pt-1">
+                    Yemekler, alerjen içeren diğer ürünlerin de hazırlandığı mutfakta üretilmektedir; eser miktarda çapraz bulaşma ihtimali tamamen ortadan kaldırılamaz. Gıda alerjiniz varsa lütfen yemekhane personeline danışınız.
+                </p>
+            </div>
+
+            <div id="allergenDialogFooter" class="px-4 sm:px-6 py-3 border-t border-white/[0.08] bg-black/95 flex items-center justify-between gap-2 shrink-0">
+                <span class="text-[11px] text-textMuted">Kaynak: menu.yalova.edu.tr</span>
+                <form method="dialog">
+                    <button type="submit" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black hover:bg-zinc-200 transition">Kapat</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
     <!-- Subtle Toast Notification -->
     <div id="toastNotice" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-white text-black font-semibold text-xs shadow-2xl transition-all duration-300 opacity-0 -translate-y-2 pointer-events-none flex items-center gap-2 whitespace-nowrap">
         <i class="fa-solid fa-circle-check text-emerald-600" aria-hidden="true"></i>
@@ -1200,13 +1275,29 @@
         const weekdaysTR = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
         const monthsTR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
+        const DEFAULT_ALLERGENS = {
+            "1": { name: "Glüten", desc: "Glüten içeren tahıllar: buğday, çavdar, arpa, yulaf veya bunların hibrit türleri ve ürünleri" },
+            "2": { name: "Kabuklular", desc: "Kabuklular (Crustacea) ve bunların ürünleri" },
+            "3": { name: "Yumurta", desc: "Yumurta ve yumurta ürünleri" },
+            "4": { name: "Süt", desc: "Süt ve süt ürünleri (laktoz dahil)" },
+            "5": { name: "Balık", desc: "Balık ve balık ürünleri" },
+            "6": { name: "Hardal", desc: "Hardal ve hardal ürünleri" },
+            "7": { name: "Yer fıstığı", desc: "Yerfıstığı ve yerfıstığı ürünleri" },
+            "8": { name: "Soya", desc: "Soya fasulyesi ve soya fasulyesi ürünleri" },
+            "9": { name: "Kereviz", desc: "Kereviz ve kereviz ürünleri" },
+            "10": { name: "Acı bakla", desc: "Acı bakla ve acı bakla ürünleri" },
+            "11": { name: "Sert kabuklu meyveler", desc: "Badem, fındık, ceviz, kaju, pikan cevizi, brezilya fındığı, antep fıstığı, macadamia fındığı ve ürünleri" },
+            "12": { name: "Sülfit", desc: "Kükürt dioksit ve sülfitler (10 mg/kg veya 10 mg/L'den fazla olanlar)" },
+            "13": { name: "Yumuşakçalar", desc: "Yumuşakçalar ve ürünleri" },
+            "14": { name: "Susam", desc: "Susam tohumu ve susam tohumu ürünleri" }
+        };
+
+        let allergensCatalog = { ...DEFAULT_ALLERGENS };
         let mockDatabase = {};
         let announcementsData = [];
         let commentsArchive = {};
         let liveCommentsCache = {};
-        let pendingCommentsCache = {};
         let deletedCommentIdsCache = {};
-        let dismissedPendingIdsCache = {};
         let resolvedImagesCache = {};
         let adminPrivateKey = null;
         let adminPublicKey = null;
@@ -1610,6 +1701,11 @@
                         const formattedName = escapeHTML(toTurkishTitleCase(food.name || ''));
                         const ingredientItems = parseIngredientsList(food.ingredients);
                         const hasIngredients = ingredientItems.length > 0;
+                        const hasAllergenField = Array.isArray(food.allergens);
+                        const allergenIds = hasAllergenField
+                            ? food.allergens.map(id => String(id)).filter(id => allergensCatalog[id])
+                            : [];
+                        const hasDrawerContent = hasIngredients || hasAllergenField;
 
                         const li = document.createElement('li');
                         li.style.setProperty('--stagger', index);
@@ -1619,22 +1715,77 @@
                             .map(ing => `<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.05] text-zinc-300 border border-white/[0.08]">${escapeHTML(ing)}</span>`)
                             .join('');
 
+                        let allergenBadgesHTML = '';
+                        if (hasAllergenField) {
+                            if (allergenIds.length > 0) {
+                                allergenBadgesHTML = allergenIds.map(id => {
+                                    const info = allergensCatalog[id];
+                                    return `<button type="button" data-allergen-id="${escapeHTML(id)}" title="${escapeHTML(info.name)}: ${escapeHTML(info.desc)}" class="allergen-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition active:scale-95">
+                                        <span class="allergen-chip-num w-3.5 h-3.5 rounded-full bg-amber-400/20 text-amber-200 text-[9px] font-bold inline-flex items-center justify-center leading-none">${escapeHTML(id)}</span>
+                                        <span>${escapeHTML(info.name)}</span>
+                                    </button>`;
+                                }).join('');
+                            } else {
+                                allergenBadgesHTML = `<span class="allergen-none-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                                    <i class="fa-solid fa-check text-[8px]" aria-hidden="true"></i>
+                                    <span>Alerjen yok</span>
+                                </span>`;
+                            }
+                        }
+
+                        let drawerAllergenHTML = '';
+                        if (hasAllergenField) {
+                            if (allergenIds.length > 0) {
+                                const detailItems = allergenIds.map(id => {
+                                    const info = allergensCatalog[id];
+                                    return `<button type="button" data-allergen-id="${escapeHTML(id)}" class="allergen-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition active:scale-95">
+                                        <span class="allergen-chip-num w-4 h-4 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-bold inline-flex items-center justify-center leading-none">${escapeHTML(id)}</span>
+                                        <span>${escapeHTML(info.name)}</span>
+                                    </button>`;
+                                }).join('');
+                                drawerAllergenHTML = `
+                                    <div class="${hasIngredients ? 'mt-3 pt-3 border-t border-white/[0.06]' : ''}">
+                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-2">Alerjen İçeriği</div>
+                                        <div class="flex flex-wrap gap-1.5">${detailItems}</div>
+                                    </div>
+                                `;
+                            } else {
+                                drawerAllergenHTML = `
+                                    <div class="${hasIngredients ? 'mt-3 pt-3 border-t border-white/[0.06]' : ''}">
+                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-1.5">Alerjen İçeriği</div>
+                                        <p class="text-[11px] text-emerald-300 font-medium flex items-center gap-1.5">
+                                            <i class="fa-solid fa-circle-check text-[10px]" aria-hidden="true"></i>
+                                            <span>Alerjen içermediği doğrulandı.</span>
+                                        </p>
+                                    </div>
+                                `;
+                            }
+                        } else if (hasIngredients) {
+                            drawerAllergenHTML = `
+                                <div class="mt-3 pt-3 border-t border-white/[0.06]">
+                                    <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-1">Alerjen İçeriği</div>
+                                    <p class="text-[11px] text-textMuted">Alerjen bilgisi henüz girilmemiş.</p>
+                                </div>
+                            `;
+                        }
+
                         li.innerHTML = `
-                            <div class="flex justify-between items-center gap-2.5 sm:gap-3 ${hasIngredients ? 'cursor-pointer select-none' : ''}">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl border flex items-center justify-center shrink-0 ${visuals.accent}">
+                            <div class="flex justify-between items-start gap-2.5 sm:gap-3 ${hasDrawerContent ? 'cursor-pointer select-none' : ''}">
+                                <div class="flex items-start gap-3 min-w-0">
+                                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl border flex items-center justify-center shrink-0 mt-0.5 ${visuals.accent}">
                                         <i class="fa-solid ${visuals.icon} text-xs sm:text-sm" aria-hidden="true"></i>
                                     </div>
                                     <div class="min-w-0">
                                         <div class="font-semibold text-sm sm:text-[15px] text-white tracking-tight leading-snug break-words">${formattedName}</div>
-                                        <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+                                        <div class="flex items-center gap-1.5 mt-1 flex-wrap">
                                             <span class="text-[10px] sm:text-[11px] text-textMuted font-medium">${visuals.label}</span>
                                             ${hasIngredients ? `
-                                                <span class="text-[10px] px-2 py-0.2 rounded-full bg-white/[0.05] group-hover:bg-white/[0.09] text-textSecondary border border-white/[0.07] inline-flex items-center gap-1 transition">
+                                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/[0.05] group-hover:bg-white/[0.09] text-textSecondary border border-white/[0.07] inline-flex items-center gap-1 transition">
                                                     <span>İçindekiler</span>
                                                     <i class="fa-solid fa-chevron-down text-[8px] transition-transform duration-200 ing-chevron" aria-hidden="true"></i>
                                                 </span>
                                             ` : ''}
+                                            ${allergenBadgesHTML}
                                         </div>
                                     </div>
                                 </div>
@@ -1644,17 +1795,27 @@
                                     </span>
                                 </div>
                             </div>
-                            ${hasIngredients ? `
+                            ${hasDrawerContent ? `
                                 <div class="ingredients-drawer hidden mt-3 pt-3 border-t border-white/[0.06]">
-                                    <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-2">İçindekiler (${ingredientItems.length} bileşen)</div>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        ${ingredientPillsHTML}
-                                    </div>
+                                    ${hasIngredients ? `
+                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-2">İçindekiler (${ingredientItems.length} bileşen)</div>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${ingredientPillsHTML}
+                                        </div>
+                                    ` : ''}
+                                    ${drawerAllergenHTML}
                                 </div>
                             ` : ''}
                         `;
 
-                        if (hasIngredients) {
+                        li.querySelectorAll('[data-allergen-id]').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                openAllergenModal(btn.dataset.allergenId);
+                            });
+                        });
+
+                        if (hasDrawerContent) {
                             li.addEventListener('click', () => {
                                 const drawer = li.querySelector('.ingredients-drawer');
                                 const chevron = li.querySelector('.ing-chevron');
@@ -2047,6 +2208,38 @@
             }
         }
 
+        function openAllergenModal(highlightId = null) {
+            const dialog = document.getElementById('allergenDialog');
+            const listEl = document.getElementById('allergenLegendList');
+            if (!dialog || !listEl) return;
+
+            const sortedIds = Object.keys(allergensCatalog).sort((a, b) => Number(a) - Number(b));
+            listEl.innerHTML = sortedIds.map(id => {
+                const item = allergensCatalog[id];
+                const isTarget = highlightId !== null && String(highlightId) === String(id);
+                return `
+                    <li id="allergenRow-${escapeHTML(id)}" class="allergen-row flex items-start gap-3 p-3 rounded-2xl border transition-colors ${isTarget ? 'is-highlighted bg-amber-500/15 border-amber-500/45' : 'bg-[#08080c] border-white/[0.07]'}">
+                        <span class="allergen-chip-num w-6 h-6 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${escapeHTML(id)}</span>
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-bold text-white leading-snug">${escapeHTML(item.name || '')}</div>
+                            <p class="text-[11px] sm:text-xs text-textSecondary mt-0.5 leading-relaxed">${escapeHTML(item.desc || '')}</p>
+                        </div>
+                    </li>
+                `;
+            }).join('');
+
+            if (!dialog.open) {
+                dialog.showModal();
+            }
+
+            if (highlightId !== null) {
+                requestAnimationFrame(() => {
+                    const row = document.getElementById(`allergenRow-${highlightId}`);
+                    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+            }
+        }
+
         // --- AI Prompt Assistant ---
         async function askAI(aiType) {
             closeAIMenu();
@@ -2067,10 +2260,17 @@
             }
 
             const mealName = currentMeal === 'ogle' ? 'öğle' : 'akşam';
-            const foodNames = menuData.map(f => toTurkishTitleCase(f.name)).join(", ");
+            const foodNames = menuData.map(f => {
+                const title = toTurkishTitleCase(f.name);
+                if (Array.isArray(f.allergens) && f.allergens.length > 0) {
+                    const aNames = f.allergens.map(id => allergensCatalog[String(id)]?.name).filter(Boolean);
+                    if (aNames.length > 0) return `${title} (Alerjen: ${aNames.join(', ')})`;
+                }
+                return title;
+            }).join(", ");
             const totalCal = menuData.reduce((acc, curr) => acc + curr.cal, 0);
 
-            const promptText = `Bugünün üniversite yemekhane ${mealName} yemeği menüsü şu şekilde: ${foodNames}. Toplam kalori: ${totalCal} kcal. Bir öğrenci için bu menüyü diyet, besleyicilik, makro dengesi ve doyuruculuk açısından detaylıca değerlendirir misin?`;
+            const promptText = `Bugünün üniversite yemekhane ${mealName} yemeği menüsü şu şekilde: ${foodNames}. Toplam kalori: ${totalCal} kcal. Bir öğrenci için bu menüyü diyet, besleyicilik, makro dengesi, alerjenler ve doyuruculuk açısından detaylıca değerlendirir misin?`;
 
             try {
                 await navigator.clipboard.writeText(promptText);
@@ -2121,6 +2321,10 @@
 
             if (Array.isArray(jsonData.announcements)) {
                 announcementsData = jsonData.announcements;
+            }
+
+            if (jsonData.allergens && typeof jsonData.allergens === 'object' && Object.keys(jsonData.allergens).length > 0) {
+                allergensCatalog = { ...DEFAULT_ALLERGENS, ...jsonData.allergens };
             }
 
             if (jsonData.comments && typeof jsonData.comments === 'object') {
@@ -2397,11 +2601,6 @@
             return `yuyemekhane_c_${dateStr}_${currentMeal}`;
         }
 
-        function getCurrentPendingTopic() {
-            const dateStr = formatDate(currentDate).replace(/-/g, '_');
-            return `yuyemekhane_p_${dateStr}_${currentMeal}`;
-        }
-
         function getMergedCommentsForSlot(slotKey) {
             const archived = Array.isArray(commentsArchive[slotKey]) ? commentsArchive[slotKey] : [];
             const live = Array.isArray(liveCommentsCache[slotKey]) ? liveCommentsCache[slotKey] : [];
@@ -2413,8 +2612,8 @@
             const merged = [];
 
             for (const rawItem of [...archived, ...live]) {
-                const item = sanitizeCommentObject(rawItem, true);
-                if (!item || !item.sig) continue;
+                const item = sanitizeCommentObject(rawItem, Boolean(rawItem && rawItem.sig));
+                if (!item) continue;
                 if (deletedSet.has(item.id)) continue;
 
                 const contentSig = `${item.author.toLocaleLowerCase('tr-TR')}|${item.text.toLocaleLowerCase('tr-TR')}|${item.img ? item.img.slice(-32) : ''}`;
@@ -2431,94 +2630,6 @@
             }
             merged.sort((a, b) => (a.ts || 0) - (b.ts || 0));
             return merged.slice(-50);
-        }
-
-        function getPendingCommentsForSlot(slotKey) {
-            const rawPending = Array.isArray(pendingCommentsCache[slotKey]) ? pendingCommentsCache[slotKey] : [];
-            const approvedIds = new Set(getMergedCommentsForSlot(slotKey).map(c => c.id));
-            const dismissedSet = dismissedPendingIdsCache[slotKey] instanceof Set ? dismissedPendingIdsCache[slotKey] : new Set();
-
-            const seenIds = new Set();
-            const authorCounts = new Map();
-            const result = [];
-            for (const rawItem of rawPending) {
-                const item = sanitizeCommentObject(rawItem, false);
-                if (!item) continue;
-                if (approvedIds.has(item.id) || dismissedSet.has(item.id) || seenIds.has(item.id)) continue;
-
-                const aKey = item.author.toLocaleLowerCase('tr-TR');
-                const prevCount = authorCounts.get(aKey) || 0;
-                if (prevCount >= 3) continue;
-
-                seenIds.add(item.id);
-                authorCounts.set(aKey, prevCount + 1);
-                result.push(item);
-            }
-            result.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-            return result.slice(-30);
-        }
-
-        function saveMyPendingCommentForSlot(slotKey, commentObj, localDataUrl = "") {
-            try {
-                const storageKey = `yuyemekhane_my_pending_${slotKey}`;
-                const existingRaw = localStorage.getItem(storageKey);
-                const arr = existingRaw ? JSON.parse(existingRaw) : [];
-                const cleanArr = Array.isArray(arr) ? arr.filter(x => x && x.id !== commentObj.id) : [];
-                const storedEntry = { ...commentObj };
-                if (localDataUrl && commentObj.img) {
-                    resolvedImagesCache[commentObj.img] = localDataUrl;
-                    if (localDataUrl.length <= 32000) {
-                        storedEntry.localDataUrl = localDataUrl;
-                    }
-                }
-                cleanArr.push(storedEntry);
-                localStorage.setItem(storageKey, JSON.stringify(cleanArr.slice(-5)));
-            } catch (e) {}
-        }
-
-        function getMyPendingCommentsForSlot(slotKey) {
-            try {
-                const storageKey = `yuyemekhane_my_pending_${slotKey}`;
-                const existingRaw = localStorage.getItem(storageKey);
-                if (!existingRaw) return [];
-                const arr = JSON.parse(existingRaw);
-                if (!Array.isArray(arr) || arr.length === 0) return [];
-
-                const approvedList = getMergedCommentsForSlot(slotKey);
-                const approvedIds = new Set(approvedList.map(c => c.id));
-                const dismissedSet = dismissedPendingIdsCache[slotKey] instanceof Set ? dismissedPendingIdsCache[slotKey] : new Set();
-                const deletedSet = deletedCommentIdsCache[slotKey] instanceof Set ? deletedCommentIdsCache[slotKey] : new Set();
-
-                const activeMine = [];
-                let changed = false;
-                for (const rawItem of arr) {
-                    if (!rawItem || typeof rawItem !== 'object') {
-                        changed = true;
-                        continue;
-                    }
-                    if (rawItem.localDataUrl && rawItem.img && !resolvedImagesCache[rawItem.img]) {
-                        resolvedImagesCache[rawItem.img] = rawItem.localDataUrl;
-                    }
-                    const item = sanitizeCommentObject(rawItem, false);
-                    if (!item || approvedIds.has(item.id) || dismissedSet.has(item.id) || deletedSet.has(item.id)) {
-                        changed = true;
-                        continue;
-                    }
-                    activeMine.push(rawItem);
-                }
-
-                if (changed) {
-                    if (activeMine.length > 0) {
-                        localStorage.setItem(storageKey, JSON.stringify(activeMine));
-                    } else {
-                        localStorage.removeItem(storageKey);
-                    }
-                }
-
-                return activeMine.map(x => sanitizeCommentObject(x, false)).filter(Boolean);
-            } catch (e) {
-                return [];
-            }
         }
 
         function setSelectedCommentRating(stars) {
@@ -2573,73 +2684,6 @@
             }
         }
 
-        async function approvePendingComment(item) {
-            if (!adminPrivateKey) return;
-            const slotKey = getCurrentCommentSlotKey();
-            const approvedTopic = getCurrentCommentTopic();
-            const pendingTopic = getCurrentPendingTopic();
-
-            try {
-                let refreshedImg = item.img || "";
-                if (refreshedImg && refreshedImg.startsWith('https://ntfy.sh/yuyemekhane_i_')) {
-                    const dUrl = await fetchChunkedNtfyImageDataUrl(refreshedImg);
-                    if (dUrl) {
-                        try {
-                            refreshedImg = await uploadWebPDataUrlToNtfy(dUrl);
-                        } catch (imgErr) {}
-                    }
-                }
-                const itemToApprove = { ...item, img: refreshedImg };
-                const payload = buildApprovalPayload(slotKey, itemToApprove);
-                const sig = await signAdminPayload(payload);
-                const approvedObj = { ...itemToApprove, sig };
-
-                const postResp = await fetch(`https://ntfy.sh/${approvedTopic}`, {
-                    method: 'POST',
-                    body: JSON.stringify(approvedObj)
-                });
-                if (!postResp.ok) throw new Error("Onay gönderilemedi");
-
-                const dismissSig = await signAdminPayload(`DISMISS|${slotKey}|${item.id}`);
-                fetch(`https://ntfy.sh/${pendingTopic}`, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'dismiss', targetId: item.id, sig: dismissSig })
-                }).catch(() => {});
-
-                if (!dismissedPendingIdsCache[slotKey]) dismissedPendingIdsCache[slotKey] = new Set();
-                dismissedPendingIdsCache[slotKey].add(item.id);
-
-                if (!liveCommentsCache[slotKey]) liveCommentsCache[slotKey] = [];
-                liveCommentsCache[slotKey].push(approvedObj);
-
-                updateMenuCommentBarUI(slotKey);
-                renderCommentsModalList(slotKey);
-                showToast("Yorum onaylandı ve yayınlandı");
-            } catch (e) {
-                showToast("Onaylama sırasında hata oluştu");
-            }
-        }
-
-        async function dismissPendingComment(item) {
-            if (!adminPrivateKey) return;
-            const slotKey = getCurrentCommentSlotKey();
-            const pendingTopic = getCurrentPendingTopic();
-
-            try {
-                const dismissSig = await signAdminPayload(`DISMISS|${slotKey}|${item.id}`);
-                await fetch(`https://ntfy.sh/${pendingTopic}`, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'dismiss', targetId: item.id, sig: dismissSig })
-                });
-                if (!dismissedPendingIdsCache[slotKey]) dismissedPendingIdsCache[slotKey] = new Set();
-                dismissedPendingIdsCache[slotKey].add(item.id);
-                renderCommentsModalList(slotKey);
-                showToast("Yorum reddedildi");
-            } catch (e) {
-                showToast("Reddetme sırasında hata oluştu");
-            }
-        }
-
         async function deleteApprovedComment(item) {
             if (!adminPrivateKey) return;
             const slotKey = getCurrentCommentSlotKey();
@@ -2661,11 +2705,9 @@
             }
         }
 
-        function createCommentCardDOM(item, mode = 'approved') {
+        function createCommentCardDOM(item) {
             const card = document.createElement('article');
-            card.className = (mode === 'pending' || mode === 'my-pending')
-                ? "rounded-2xl bg-amber-500/[0.06] border border-amber-500/30 p-3.5 space-y-2 shrink-0"
-                : "rounded-2xl bg-[#050507] border border-white/[0.08] p-3.5 space-y-2 shrink-0";
+            card.className = "rounded-2xl bg-[#050507] border border-white/[0.08] p-3.5 space-y-2 shrink-0";
 
             const topRow = document.createElement('div');
             topRow.className = "flex items-center justify-between gap-2";
@@ -2710,27 +2752,7 @@
             timeSpan.textContent = item.time || "";
             rightWrap.appendChild(timeSpan);
 
-            if (mode === 'pending' && adminPrivateKey) {
-                const approveBtn = document.createElement('button');
-                approveBtn.type = "button";
-                approveBtn.className = "px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1";
-                approveBtn.innerHTML = `<i class="fa-solid fa-check text-[9px]" aria-hidden="true"></i><span>Onayla</span>`;
-                approveBtn.addEventListener('click', () => approvePendingComment(item));
-
-                const rejectBtn = document.createElement('button');
-                rejectBtn.type = "button";
-                rejectBtn.className = "px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-500/40 transition flex items-center gap-1";
-                rejectBtn.innerHTML = `<i class="fa-solid fa-xmark text-[9px]" aria-hidden="true"></i><span>Reddet</span>`;
-                rejectBtn.addEventListener('click', () => dismissPendingComment(item));
-
-                rightWrap.appendChild(approveBtn);
-                rightWrap.appendChild(rejectBtn);
-            } else if (mode === 'my-pending') {
-                const pendingBadge = document.createElement('span');
-                pendingBadge.className = "rating-badge-amber inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30";
-                pendingBadge.innerHTML = `<i class="fa-solid fa-clock text-[9px]" aria-hidden="true"></i><span>Onay Bekliyor</span>`;
-                rightWrap.appendChild(pendingBadge);
-            } else if (mode === 'approved' && adminPrivateKey) {
+            if (adminPrivateKey) {
                 const delBtn = document.createElement('button');
                 delBtn.type = "button";
                 delBtn.title = "Bu yorumu sil";
@@ -2787,13 +2809,6 @@
                 card.appendChild(imgWrap);
             }
 
-            if (mode === 'my-pending') {
-                const noteDiv = document.createElement('div');
-                noteDiv.className = "text-[10px] text-amber-300/85 flex items-center gap-1.5 pt-1.5 border-t border-amber-500/20";
-                noteDiv.innerHTML = `<i class="fa-solid fa-circle-info text-[10px] shrink-0" aria-hidden="true"></i><span>Yorumun yönetici onayına gönderildi. Onaylandığında herkese görünür olacak.</span>`;
-                card.appendChild(noteDiv);
-            }
-
             return card;
         }
 
@@ -2801,49 +2816,17 @@
             const container = document.getElementById('commentsListContainer');
             if (!container) return;
             const list = getMergedCommentsForSlot(slotKey);
-            const pendingList = adminPrivateKey ? getPendingCommentsForSlot(slotKey) : [];
-            const myPendingList = !adminPrivateKey ? getMyPendingCommentsForSlot(slotKey) : [];
 
             container.innerHTML = '';
 
             const frag = document.createDocumentFragment();
 
-            if (adminPrivateKey && pendingList.length > 0) {
-                const pendingHeader = document.createElement('div');
-                pendingHeader.className = "text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5 pt-1";
-                pendingHeader.innerHTML = `<i class="fa-solid fa-clock text-[10px]" aria-hidden="true"></i><span>Onay Bekleyenler (${pendingList.length})</span>`;
-                frag.appendChild(pendingHeader);
-
-                pendingList.forEach(item => {
-                    frag.appendChild(createCommentCardDOM(item, 'pending'));
-                });
-
-                const divider = document.createElement('div');
-                divider.className = "border-b border-white/[0.08] my-1";
-                frag.appendChild(divider);
-            } else if (!adminPrivateKey && myPendingList.length > 0) {
-                const myHeader = document.createElement('div');
-                myHeader.className = "text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5 pt-1";
-                myHeader.innerHTML = `<i class="fa-solid fa-clock text-[10px]" aria-hidden="true"></i><span>Gönderdiğin Yorum (${myPendingList.length})</span>`;
-                frag.appendChild(myHeader);
-
-                myPendingList.forEach(item => {
-                    frag.appendChild(createCommentCardDOM(item, 'my-pending'));
-                });
-
-                if (list.length > 0) {
-                    const divider = document.createElement('div');
-                    divider.className = "border-b border-white/[0.08] my-1";
-                    frag.appendChild(divider);
-                }
-            }
-
-            if (list.length === 0 && myPendingList.length === 0) {
+            if (list.length === 0) {
                 const emptyDiv = document.createElement('div');
                 emptyDiv.className = "comment-empty-state py-10 px-4 rounded-2xl bg-[#050507] border border-white/[0.07] text-center flex flex-col items-center justify-center gap-2 my-auto";
                 emptyDiv.innerHTML = `
                     <i class="fa-regular fa-comment-dots text-xl text-textMuted" aria-hidden="true"></i>
-                    <div class="text-xs font-semibold text-white">Henüz onaylanmış yorum yok</div>
+                    <div class="text-xs font-semibold text-white">Henüz yorum yok</div>
                     <p class="text-[11px] text-textMuted max-w-xs">Bu öğün için ilk değerlendirmeyi aşağıdan ekleyebilirsiniz.</p>
                 `;
                 frag.appendChild(emptyDiv);
@@ -2852,7 +2835,7 @@
             }
 
             list.forEach((item) => {
-                frag.appendChild(createCommentCardDOM(item, 'approved'));
+                frag.appendChild(createCommentCardDOM(item));
             });
 
             container.appendChild(frag);
@@ -2868,7 +2851,7 @@
                 const resp = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=all`);
                 if (resp.ok) {
                     const text = await resp.text();
-                    const verifiedApproved = [];
+                    const fetchedComments = [];
                     const deletedIds = new Set();
 
                     const lines = text.split('\n').filter(l => l.trim()).slice(-100);
@@ -2886,57 +2869,23 @@
                             }
 
                             cObj.id = cObj.id || ev.id;
-                            const cleanItem = sanitizeCommentObject(cObj, true);
-                            if (!cleanItem || !cleanItem.sig) continue;
-
-                            const okSig = await verifyAdminSignature(buildApprovalPayload(slotKey, cleanItem), cleanItem.sig);
-                            if (okSig) {
-                                verifiedApproved.push(cleanItem);
+                            let isSignedAdmin = false;
+                            if (cObj.sig) {
+                                const tempItem = sanitizeCommentObject(cObj, true);
+                                if (tempItem) {
+                                    isSignedAdmin = await verifyAdminSignature(buildApprovalPayload(slotKey, tempItem), tempItem.sig);
+                                }
                             }
+                            const cleanItem = sanitizeCommentObject(cObj, isSignedAdmin);
+                            if (!cleanItem) continue;
+                            if (!isSignedAdmin) cleanItem.sig = '';
+                            fetchedComments.push(cleanItem);
                         } catch (err) {}
                     }
                     deletedCommentIdsCache[slotKey] = deletedIds;
-                    liveCommentsCache[slotKey] = verifiedApproved;
+                    liveCommentsCache[slotKey] = fetchedComments;
                 }
             } catch (e) {}
-
-            let hasLocalPending = false;
-            try {
-                hasLocalPending = Boolean(localStorage.getItem(`yuyemekhane_my_pending_${slotKey}`));
-            } catch (e) {}
-
-            if (adminPrivateKey || hasLocalPending) {
-                const pendingTopic = getCurrentPendingTopic();
-                try {
-                    const pResp = await fetch(`https://ntfy.sh/${pendingTopic}/json?poll=1&since=all`);
-                    if (pResp.ok) {
-                        const pText = await pResp.text();
-                        const rawPending = [];
-                        const dismissedIds = new Set();
-
-                        const pLines = pText.split('\n').filter(l => l.trim()).slice(-80);
-                        for (const line of pLines) {
-                            try {
-                                const ev = JSON.parse(line);
-                                if (ev.event !== 'message' || !ev.message) continue;
-                                const pObj = JSON.parse(ev.message);
-                                if (!pObj || typeof pObj !== 'object') continue;
-
-                                if (pObj.action === 'dismiss' && pObj.targetId && pObj.sig) {
-                                    const okDis = await verifyAdminSignature(`DISMISS|${slotKey}|${pObj.targetId}`, pObj.sig);
-                                    if (okDis) dismissedIds.add(String(pObj.targetId));
-                                    continue;
-                                }
-
-                                pObj.id = pObj.id || ev.id;
-                                rawPending.push(pObj);
-                            } catch (err) {}
-                        }
-                        dismissedPendingIdsCache[slotKey] = dismissedIds;
-                        pendingCommentsCache[slotKey] = rawPending;
-                    }
-                } catch (e) {}
-            }
 
             if (getCurrentCommentSlotKey() === slotKey) {
                 updateMenuCommentBarUI(slotKey);
@@ -3253,49 +3202,38 @@
                 };
 
                 if (adminPrivateKey) {
-                    // Admin comments are immediately signed and published to the Approved topic
                     commentObj.sig = await signAdminPayload(buildApprovalPayload(slotKey, commentObj));
-                    const approvedTopic = getCurrentCommentTopic();
-                    const postResp = await fetch(`https://ntfy.sh/${approvedTopic}`, {
-                        method: 'POST',
-                        body: JSON.stringify(commentObj)
-                    });
-                    if (!postResp.ok) throw new Error("Gönderim başarısız");
+                }
 
-                    if (!liveCommentsCache[slotKey]) liveCommentsCache[slotKey] = [];
-                    liveCommentsCache[slotKey].push(commentObj);
-                    updateMenuCommentBarUI(slotKey);
-                    renderCommentsModalList(slotKey);
-                    textInput.value = "";
-                    clearSelectedCommentImage();
-                    showComposeStep();
-                    statusEl.className = "text-[11px] font-semibold text-emerald-400";
-                    statusEl.textContent = "✓ Yorumun yayınlandı!";
-                    showToast("Yorumun doğrudan yayınlandı!");
-                } else {
-                    // Regular users send comments to the Pending moderation queue
-                    const pendingTopic = getCurrentPendingTopic();
-                    const postResp = await fetch(`https://ntfy.sh/${pendingTopic}`, {
-                        method: 'POST',
-                        body: JSON.stringify(commentObj)
-                    });
-                    if (!postResp.ok) throw new Error("Gönderim başarısız");
+                const commentTopic = getCurrentCommentTopic();
+                const postResp = await fetch(`https://ntfy.sh/${commentTopic}`, {
+                    method: 'POST',
+                    body: JSON.stringify(commentObj)
+                });
+                if (!postResp.ok) throw new Error("Gönderim başarısız");
 
+                if (submittedLocalDataUrl && commentObj.img) {
+                    resolvedImagesCache[commentObj.img] = submittedLocalDataUrl;
+                }
+
+                if (!adminPrivateKey) {
                     try {
                         sessionStorage.setItem('yuyemekhane_nick', author);
                         localStorage.setItem('yuyemekhane_last_comment_ts', String(nowMs));
                         if (text) localStorage.setItem('yuyemekhane_last_comment_txt', text);
                     } catch (err) {}
-
-                    saveMyPendingCommentForSlot(slotKey, commentObj, submittedLocalDataUrl);
-                    renderCommentsModalList(slotKey);
-                    textInput.value = "";
-                    clearSelectedCommentImage();
-                    showComposeStep();
-                    statusEl.className = "text-[11px] font-semibold text-emerald-400";
-                    statusEl.textContent = "✓ Yorumun yönetici onayına gönderildi!";
-                    showToast("Yorumun yönetici onayına gönderildi!");
                 }
+
+                if (!liveCommentsCache[slotKey]) liveCommentsCache[slotKey] = [];
+                liveCommentsCache[slotKey].push(commentObj);
+                updateMenuCommentBarUI(slotKey);
+                renderCommentsModalList(slotKey);
+                textInput.value = "";
+                clearSelectedCommentImage();
+                showComposeStep();
+                statusEl.className = "text-[11px] font-semibold text-emerald-400";
+                statusEl.textContent = "✓ Yorumun yayınlandı!";
+                showToast("Yorumun yayınlandı!");
             } catch (err) {
                 if (popupErrEl) {
                     popupErrEl.textContent = "Bağlantı hatası, tekrar deneyin.";
@@ -3457,6 +3395,24 @@
         document.getElementById('mobileTabAnnouncements').addEventListener('click', () => setMobileTab('announcements'));
 
         document.getElementById('openCommentsBtn').addEventListener('click', openCommentsModal);
+        document.getElementById('openAllergensBtn').addEventListener('click', () => openAllergenModal());
+
+        // Light-dismiss fallback for browsers without native <dialog closedby="any"> support (e.g. Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            const isOutsideDialog = (e, dialog) => {
+                const r = dialog.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+                let pressedOutside = false;
+                dialog.addEventListener('pointerdown', (e) => {
+                    pressedOutside = isOutsideDialog(e, dialog);
+                });
+                dialog.addEventListener('pointerup', (e) => {
+                    if (pressedOutside && isOutsideDialog(e, dialog)) dialog.close();
+                });
+            });
+        }
         document.getElementById('commentsDialogTitle').addEventListener('click', () => {
             adminTitleTapStreak++;
             if (adminTitleTapStreak >= 5) {

@@ -1,141 +1,122 @@
 {
-    "last_updated": "02.12.2026",
+    "last_updated": "03.12.2026",
+    "allergens": {
+        "1": {
+            "name": "Glüten",
+            "desc": "Glüten içeren tahıllar: buğday (ör. kılçıksız buğday ve kamut), çavdar, arpa, yulaf veya bunların hibrit türleri ve bunların ürünleri"
+        },
+        "2": {
+            "name": "Kabuklular",
+            "desc": "Kabuklular (Crustacea) ve bunların ürünleri"
+        },
+        "3": {
+            "name": "Yumurta",
+            "desc": "Yumurta ve yumurta ürünleri"
+        },
+        "4": {
+            "name": "Süt",
+            "desc": "Süt ve süt ürünleri (laktoz dahil)"
+        },
+        "5": {
+            "name": "Balık",
+            "desc": "Balık ve balık ürünleri"
+        },
+        "6": {
+            "name": "Hardal",
+            "desc": "Hardal ve hardal ürünleri"
+        },
+        "7": {
+            "name": "Yer fıstığı",
+            "desc": "Yerfıstığı ve yerfıstığı ürünleri"
+        },
+        "8": {
+            "name": "Soya",
+            "desc": "Soya fasulyesi ve soya fasulyesi ürünleri"
+        },
+        "9": {
+            "name": "Kereviz",
+            "desc": "Kereviz ve kereviz ürünleri"
+        },
+        "10": {
+            "name": "Acı bakla",
+            "desc": "Acı bakla ve acı bakla ürünleri"
+        },
+        "11": {
+            "name": "Sert kabuklu meyveler",
+            "desc": "Sert kabuklu meyveler: Badem (Amygdalus communis L.), fındık (Corylus avellana), ceviz (Juglans regia), kaju fıstığı (Anacardium occidentale), pikan cevizi (Carya illinoiesis (Wangenh.) K.Koch), brezilya fındığı (Bertholletia excelsa), antep fıstığı (Pistacia vera), macadamia fındığı ve Queensland fındığı (Macadamia ternifolia) ve bunların ürünleri"
+        },
+        "12": {
+            "name": "Sülfit",
+            "desc": "Kükürt dioksit ve sülfitler (tüketime hazır veya üreticilerin talimatlarına göre hazırlanan ürünler için, toplam SO2 cinsinden hesaplanan konsantrasyonu 10 mg/kg veya 10 mg/L'den daha fazla olanlar)"
+        },
+        "13": {
+            "name": "Yumuşakçalar",
+            "desc": "Yumuşakçalar ve ürünleri"
+        },
+        "14": {
+            "name": "Susam",
+            "desc": "Susam tohumu ve susam tohumu ürünleri"
+        }
+    },
     "menus": {
-        "2026-11-10": {
+        "2026-11-02": {
             "ogle": [
-                {
-                    "name": "TAVUK SUYU ÇORBA",
-                    "cal": 117,
-                    "ingredients": "Tavuk göğüs,un,yumurta,süt, limon,tuz,"
-                },
-                {
-                    "name": "ETLİ TÜRLÜ",
-                    "cal": 221,
-                    "ingredients": "Dana Eti, salça, Kuru Soğan, Patlıcan patates, yağ, havuç, tuz, karabiber"
-                },
-                {
-                    "name": "FIRIN MAKARNA",
-                    "cal": 292,
-                    "ingredients": "Makarna,yumurta,süt,k.peynir,yağ,tuz,un,maydonoz"
-                },
-                {
-                    "name": "CACIK",
-                    "cal": 128,
-                    "ingredients": "Yoğurt,salatalık,tuz,k.nane,z.yağ"
-                }
-            ],
-            "aksam": [
                 {
                     "name": "MERCİMEK ÇORBA",
                     "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
-                    "name": "İÇLİ KÖFTE",
-                    "cal": 320,
-                    "ingredients": "Köftelik bulgur, Kıyma, Soğan, Pulbiber, Karabiber, Kimyon, Sıvı yağ, Salça"
+                    "name": "TAVUK DÖNER",
+                    "cal": 149,
+                    "ingredients": "Tavuk eti, Salça, Sıvı yağ, Karabiber, Tuz",
+                    "allergens": []
                 },
                 {
                     "name": "PİRİNÇ PİLAVI",
                     "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
                 },
                 {
-                    "name": "YOĞURT",
-                    "cal": 130,
-                    "ingredients": ""
-                }
-            ]
-        },
-        "2026-11-24": {
-            "ogle": [
-                {
-                    "name": "MERCİMEK ÇORBA",
-                    "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
-                },
-                {
-                    "name": "KÖFTE  PATATES",
-                    "cal": 150,
-                    "ingredients": "köfte, patates, yağ, tuz"
-                },
-                {
-                    "name": "BULGUR PİLAVI",
-                    "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
-                },
-                {
-                    "name": "SALATA",
-                    "cal": 90,
-                    "ingredients": "Marul,havuç,z.y,tuz,limon"
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
                 }
             ],
             "aksam": [
                 {
                     "name": "DOMATES ÇORBA",
                     "cal": 160,
-                    "ingredients": "Un, salça, yağ, tuz, süt, kaşar peyniri"
+                    "ingredients": "Un, Salça, Yağ, Tuz, Süt, Kaşar peyniri",
+                    "allergens": [
+                        1,
+                        4
+                    ]
                 },
                 {
-                    "name": "ELBASAN TAVA (TAVUK)",
-                    "cal": 306,
-                    "ingredients": "TAVUK GÖĞÜS, UN, SÜT, YUMURTA, YAĞ, TUZ, KARABİBER"
-                },
-                {
-                    "name": "MISIRLI PİLAV",
-                    "cal": 336,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, MISIR, TUZ"
-                },
-                {
-                    "name": "MEYVE",
-                    "cal": 65,
-                    "ingredients": ""
-                }
-            ]
-        },
-        "2026-11-30": {
-            "ogle": [
-                {
-                    "name": "EZOGELİN ÇORBA",
-                    "cal": 132,
-                    "ingredients": "Pirinç,mercimek,un,yağ,tuz,limon,karabiber,salça,nane"
-                },
-                {
-                    "name": "TAVUK DÖNER",
-                    "cal": 149,
-                    "ingredients": "Tavuk, Kırmızı Biber, Yağ, Tuz, Salça"
+                    "name": "KURU FASULYE",
+                    "cal": 267,
+                    "ingredients": "Kuru fasülye, Et, K.soğan, Salça, Tuz, Yağ",
+                    "allergens": []
                 },
                 {
                     "name": "PİRİNÇ PİLAVI",
                     "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
                 },
                 {
-                    "name": "AYRAN",
-                    "cal": 56,
-                    "ingredients": "Yoğurt,tuz,su"
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "TAVUK SUYU ÇORBA",
-                    "cal": 117,
-                    "ingredients": "Tavuk göğüs,un,yumurta,süt, limon,tuz,"
-                },
-                {
-                    "name": "NOHUT",
-                    "cal": 285,
-                    "ingredients": "Nohut,k. soğan, et, sıvı yağ, salça, karabiber, pulbiber , tuz,"
-                },
-                {
-                    "name": "BULGUR PİLAVI",
-                    "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
-                },
-                {
-                    "name": "YOĞURT",
-                    "cal": 130,
-                    "ingredients": ""
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
                 }
             ]
         },
@@ -144,458 +125,65 @@
                 {
                     "name": "EZOGELİN ÇORBA",
                     "cal": 132,
-                    "ingredients": "Pirinç,mercimek,un,yağ,tuz,limon,karabiber,salça,nane"
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "HASAN PAŞA KÖFTE",
                     "cal": 282,
-                    "ingredients": ""
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3
+                    ]
                 },
                 {
                     "name": "ERİŞTE (SADE)",
                     "cal": 244,
-                    "ingredients": ""
+                    "ingredients": "",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "HAYDARİ",
                     "cal": 134,
-                    "ingredients": "Yoğurt, kuru nane, zeytinyağı"
+                    "ingredients": "Yoğurt, Kuru nane, Zeytinyağı",
+                    "allergens": [
+                        4
+                    ]
                 }
             ],
             "aksam": [
                 {
                     "name": "MERCİMEK ÇORBA",
                     "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "SEBZE MUSAKKA",
                     "cal": 365,
-                    "ingredients": "Dana Eti, patates, patlıcan ,kabak, sıvı yağ, salça, kuru soğan , yeşil biber,  tuz, karabiber"
+                    "ingredients": "Dana eti, Patates, Patlıcan, Kabak, Sıvı yağ, Salça, Kuru soğan, Yeşil biber, Tuz, Karabiber",
+                    "allergens": []
                 },
                 {
                     "name": "BULGUR PİLAVI",
                     "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "MEŞRUBAT",
                     "cal": 60,
-                    "ingredients": ""
-                }
-            ]
-        },
-        "2026-11-18": {
-            "ogle": [
-                {
-                    "name": "TEL ŞEHRİYE ÇORBA",
-                    "cal": 125,
-                    "ingredients": "Tel şehriye,salça,yağ,tuz"
-                },
-                {
-                    "name": "FIRIN TAVUK",
-                    "cal": 465,
-                    "ingredients": "Tavuk but,salça,tuz.yağ,kekik,patates,karabiber"
-                },
-                {
-                    "name": "GÖKKUŞAĞI PİLAVI",
-                    "cal": 306,
-                    "ingredients": "Pirinç,yağ,bezelye,havuç,tuz"
-                },
-                {
-                    "name": "SALATA",
-                    "cal": 90,
-                    "ingredients": "Marul,havuç,z.y,tuz,limon"
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "SEBZE ÇORBA",
-                    "cal": 114,
-                    "ingredients": "Havuç,patates,bezelye,un ,yumurta,süt,yağ,tuz,karabiber,limon suyu"
-                },
-                {
-                    "name": "ÇOBAN KAVURMA",
-                    "cal": 370,
-                    "ingredients": "Dana Eti, K. soğan, Patates, Biber, Sıvı Yağ"
-                },
-                {
-                    "name": "BULGUR PİLAVI",
-                    "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
-                },
-                {
-                    "name": "SÜTLAÇ",
-                    "cal": 268,
-                    "ingredients": "Süt,Şeker,pirinç,nişasta,tarçın,vanilya"
-                }
-            ]
-        },
-        "2026-11-13": {
-            "ogle": [
-                {
-                    "name": "MERCİMEK ÇORBA",
-                    "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
-                },
-                {
-                    "name": "NOHUT",
-                    "cal": 285,
-                    "ingredients": "Nohut,k. soğan, et, sıvı yağ, salça, karabiber, pulbiber , tuz,"
-                },
-                {
-                    "name": "BULGUR PİLAVI",
-                    "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
-                },
-                {
-                    "name": "YOĞURT",
-                    "cal": 130,
-                    "ingredients": ""
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "EZOGELİN ÇORBA",
-                    "cal": 132,
-                    "ingredients": "Pirinç,mercimek,un,yağ,tuz,limon,karabiber,salça,nane"
-                },
-                {
-                    "name": "GÜVEÇ",
-                    "cal": 148,
-                    "ingredients": "Patlıcan, patates, Dana Eti, Kuru Soğan, sıvı yağ, Salça , Kaşar Peyniri, Karabiber, Pulbiber, Tuz"
-                },
-                {
-                    "name": "ERİŞTE (SADE)",
-                    "cal": 244,
-                    "ingredients": ""
-                },
-                {
-                    "name": "CACIK",
-                    "cal": 128,
-                    "ingredients": "Yoğurt,salatalık,tuz,k.nane,z.yağ"
-                }
-            ]
-        },
-        "2026-11-16": {
-            "ogle": [
-                {
-                    "name": "MERCİMEK ÇORBA",
-                    "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
-                },
-                {
-                    "name": "ETLİ PATATES YEMEĞİ",
-                    "cal": 400,
-                    "ingredients": "Patates, Et, Kuru Soğan, Sıvı Yağ, Salça, Karabiber, Pulbiber , Tuz"
-                },
-                {
-                    "name": "PİRİNÇ PİLAVI",
-                    "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
-                },
-                {
-                    "name": "AYRAN",
-                    "cal": 56,
-                    "ingredients": "Yoğurt,tuz,su"
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "MAHLUTA ÇORBA",
-                    "cal": 161,
-                    "ingredients": "K.mercimek,pirinç,un ,yağ,salça,limon,tuz"
-                },
-                {
-                    "name": "HASAN PAŞA KÖFTE",
-                    "cal": 282,
-                    "ingredients": ""
-                },
-                {
-                    "name": "PİRİNÇ PİLAVI",
-                    "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
-                },
-                {
-                    "name": "MEŞRUBAT",
-                    "cal": 60,
-                    "ingredients": ""
-                }
-            ]
-        },
-        "2026-11-26": {
-            "ogle": [
-                {
-                    "name": "YAYLA ÇORBA",
-                    "cal": 98,
-                    "ingredients": "Yoğurt, Pirinç, Yumurta, Un, Yağ, Nane, Tuz"
-                },
-                {
-                    "name": "ANKARA TAVA",
-                    "cal": 283,
-                    "ingredients": "şehriye, et, yağ, tuz"
-                },
-                {
-                    "name": "ZEYTİNYAĞLI TAZE FASULYE",
-                    "cal": 232,
-                    "ingredients": ""
-                },
-                {
-                    "name": "MEŞRUBAT",
-                    "cal": 60,
-                    "ingredients": ""
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "SEBZE ÇORBA",
-                    "cal": 114,
-                    "ingredients": "Havuç,patates,bezelye,un ,yumurta,süt,yağ,tuz,karabiber,limon suyu"
-                },
-                {
-                    "name": "FIRIN TAVUK",
-                    "cal": 465,
-                    "ingredients": "Tavuk but,salça,tuz.yağ,kekik,patates,karabiber"
-                },
-                {
-                    "name": "BULGUR PİLAVI",
-                    "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
-                },
-                {
-                    "name": "SALATA",
-                    "cal": 90,
-                    "ingredients": "Marul,havuç,z.y,tuz,limon"
-                }
-            ]
-        },
-        "2026-11-05": {
-            "ogle": [
-                {
-                    "name": "SEBZE ÇORBA",
-                    "cal": 114,
-                    "ingredients": "Havuç,patates,bezelye,un ,yumurta,süt,yağ,tuz,karabiber,limon suyu"
-                },
-                {
-                    "name": "PATATES MUSAKKA",
-                    "cal": 468,
-                    "ingredients": ""
-                },
-                {
-                    "name": "MAKARNA(SADE)",
-                    "cal": 280,
-                    "ingredients": "Makarna, sıvı yağ, tuz"
-                },
-                {
-                    "name": "MEŞRUBAT",
-                    "cal": 60,
-                    "ingredients": ""
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "YAYLA ÇORBA",
-                    "cal": 98,
-                    "ingredients": "Yoğurt, Pirinç, Yumurta, Un, Yağ, Nane, Tuz"
-                },
-                {
-                    "name": "İZMİR KÖFTE",
-                    "cal": 197,
-                    "ingredients": "Dana Eti,Yağ, Salça, Tuz, Karabiber, Yumurta, Kuru Soğan, ekmek, Maydanoz"
-                },
-                {
-                    "name": "PİRİNÇ PİLAVI",
-                    "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
-                },
-                {
-                    "name": "SUPANGLE",
-                    "cal": 159,
-                    "ingredients": "Şeker,un,kakao,nişasta,yumurta,vanilya"
-                }
-            ]
-        },
-        "2026-11-12": {
-            "ogle": [
-                {
-                    "name": "SEBZE ÇORBA",
-                    "cal": 114,
-                    "ingredients": "Havuç,patates,bezelye,un ,yumurta,süt,yağ,tuz,karabiber,limon suyu"
-                },
-                {
-                    "name": "İZMİR KÖFTE",
-                    "cal": 197,
-                    "ingredients": "Dana Eti,Yağ, Salça, Tuz, Karabiber, Yumurta, Kuru Soğan, ekmek, Maydanoz"
-                },
-                {
-                    "name": "MISIRLI PİLAV",
-                    "cal": 336,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, MISIR, TUZ"
-                },
-                {
-                    "name": "ŞEKERPARE",
-                    "cal": 420,
-                    "ingredients": ""
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "MERCİMEK ÇORBA",
-                    "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
-                },
-                {
-                    "name": "FIRIN TAVUK",
-                    "cal": 465,
-                    "ingredients": "Tavuk but,salça,tuz.yağ,kekik,patates,karabiber"
-                },
-                {
-                    "name": "BULGUR PİLAVI",
-                    "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
-                },
-                {
-                    "name": "ŞEKERPARE",
-                    "cal": 420,
-                    "ingredients": ""
-                }
-            ]
-        },
-        "2026-11-09": {
-            "ogle": [
-                {
-                    "name": "EZOGELİN ÇORBA",
-                    "cal": 132,
-                    "ingredients": "Pirinç,mercimek,un,yağ,tuz,limon,karabiber,salça,nane"
-                },
-                {
-                    "name": "ET DÖNER",
-                    "cal": 239,
-                    "ingredients": "Dana Eti, Tuz, Pulbiber, Karabiber, Salça , tuz, Yağ"
-                },
-                {
-                    "name": "PİRİNÇ PİLAVI",
-                    "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
-                },
-                {
-                    "name": "AYRAN",
-                    "cal": 56,
-                    "ingredients": "Yoğurt,tuz,su"
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "TAVUK SUYU ÇORBA",
-                    "cal": 117,
-                    "ingredients": "Tavuk göğüs,un,yumurta,süt, limon,tuz,"
-                },
-                {
-                    "name": "KURU FASULYE",
-                    "cal": 267,
-                    "ingredients": "Kuru fasülye,et,k.soğan,salça,tuz,yağ"
-                },
-                {
-                    "name": "BULGUR PİLAVI",
-                    "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
-                },
-                {
-                    "name": "AYRAN",
-                    "cal": 56,
-                    "ingredients": "Yoğurt,tuz,su"
-                }
-            ]
-        },
-        "2026-11-23": {
-            "ogle": [
-                {
-                    "name": "TEL ŞEHRİYE ÇORBA",
-                    "cal": 125,
-                    "ingredients": "Tel şehriye,salça,yağ,tuz"
-                },
-                {
-                    "name": "NOHUT",
-                    "cal": 285,
-                    "ingredients": "Nohut,k. soğan, et, sıvı yağ, salça, karabiber, pulbiber , tuz,"
-                },
-                {
-                    "name": "PİRİNÇ PİLAVI",
-                    "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
-                },
-                {
-                    "name": "MEYVE",
-                    "cal": 65,
-                    "ingredients": ""
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "TAVUK SUYU ÇORBA",
-                    "cal": 117,
-                    "ingredients": "Tavuk göğüs,un,yumurta,süt, limon,tuz,"
-                },
-                {
-                    "name": "PATATES MUSAKKA",
-                    "cal": 468,
-                    "ingredients": ""
-                },
-                {
-                    "name": "MAKARNA(SADE)",
-                    "cal": 280,
-                    "ingredients": "Makarna, sıvı yağ, tuz"
-                },
-                {
-                    "name": "HAYDARİ",
-                    "cal": 134,
-                    "ingredients": "Yoğurt, kuru nane, zeytinyağı"
-                }
-            ]
-        },
-        "2026-11-06": {
-            "ogle": [
-                {
-                    "name": "MERCİMEK ÇORBA",
-                    "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
-                },
-                {
-                    "name": "ÇOBAN KAVURMA",
-                    "cal": 370,
-                    "ingredients": ""
-                },
-                {
-                    "name": "PİRİNÇ PİLAVI",
-                    "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
-                },
-                {
-                    "name": "AYRAN",
-                    "cal": 56,
-                    "ingredients": "Yoğurt,tuz,su"
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "TAVUK SUYU ÇORBA",
-                    "cal": 117,
-                    "ingredients": "Tavuk göğüs,un,yumurta,süt, limon,tuz,"
-                },
-                {
-                    "name": "NOHUT",
-                    "cal": 285,
-                    "ingredients": "Nohut,Dana Eti,salça,k.soğan,tuz,yağ"
-                },
-                {
-                    "name": "BULGUR PİLAVI",
-                    "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
-                },
-                {
-                    "name": "MEYVE",
-                    "cal": 65,
-                    "ingredients": ""
+                    "ingredients": "",
+                    "allergens": []
                 }
             ]
         },
@@ -604,228 +192,335 @@
                 {
                     "name": "TEL ŞEHRİYE ÇORBA",
                     "cal": 125,
-                    "ingredients": "Tel şehriye,salça,yağ,tuz"
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "FIRIN TAVUK",
                     "cal": 465,
-                    "ingredients": "Tavuk but,salça,tuz.yağ,kekik,patates,karabiber"
+                    "ingredients": "Tavuk but, Salça, Tuz.yağ, Kekik, Patates, Karabiber",
+                    "allergens": []
                 },
                 {
                     "name": "BULGUR PİLAVI",
                     "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "TULUMBA TATLISI",
                     "cal": 420,
-                    "ingredients": "İrmik, yumurta, un, şeker,  limon suyu ,  kabartma tozu, sıvı yağ,"
+                    "ingredients": "İrmik, Yumurta, Un, Şeker, Limon suyu, Kabartma tozu, Sıvı yağ",
+                    "allergens": [
+                        1,
+                        3
+                    ]
                 }
             ],
             "aksam": [
                 {
                     "name": "EZOGELİN ÇORBA",
                     "cal": 132,
-                    "ingredients": "Pirinç,mercimek,un,yağ,tuz,limon,karabiber,salça,nane"
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "BEZELYE YEMEĞİ",
                     "cal": 150,
-                    "ingredients": "Bezelye, havuç,  patates , salça, k.soğan, karabiber ,tuz"
+                    "ingredients": "Bezelye, Havuç, Patates, Salça, K.soğan, Karabiber, Tuz",
+                    "allergens": []
                 },
                 {
                     "name": "ERİŞTE (DOM. BİB.)",
                     "cal": 244,
-                    "ingredients": "Erişte, domates,biber, yağ,tuz"
+                    "ingredients": "Erişte, Domates, Biber, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "SALATA",
                     "cal": 90,
-                    "ingredients": "Marul,havuç,z.y,tuz,limon"
+                    "ingredients": "Marul, Havuç, Z.y, Tuz, Limon",
+                    "allergens": []
                 }
             ]
         },
-        "2026-11-20": {
+        "2026-11-05": {
             "ogle": [
                 {
-                    "name": "TAVUK SUYU ÇORBA",
-                    "cal": 117,
-                    "ingredients": "Tavuk göğüs,un,yumurta,süt, limon,tuz,"
+                    "name": "SEBZE ÇORBA",
+                    "cal": 114,
+                    "ingredients": "Havuç, Patates, Bezelye, Un, Yumurta, Süt, Yağ, Tuz, Karabiber, Limon suyu",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
                 },
                 {
-                    "name": "KURU FASULYE",
-                    "cal": 267,
-                    "ingredients": "Dana Eti, Yağ, Biber, Domates, Kuru Soğan, Salça, Tuz"
+                    "name": "PATATES MUSAKKA",
+                    "cal": 468,
+                    "ingredients": "",
+                    "allergens": []
                 },
                 {
-                    "name": "MISIRLI PİLAV",
-                    "cal": 336,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, MISIR, TUZ"
+                    "name": "MAKARNA(SADE)",
+                    "cal": 280,
+                    "ingredients": "Makarna, Sıvı yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
-                    "name": "CACIK",
-                    "cal": 128,
-                    "ingredients": "Yoğurt,salatalık,tuz,k.nane,z.yağ"
+                    "name": "MEŞRUBAT",
+                    "cal": 60,
+                    "ingredients": "",
+                    "allergens": []
                 }
             ],
             "aksam": [
+                {
+                    "name": "YAYLA ÇORBA",
+                    "cal": 98,
+                    "ingredients": "Yoğurt, Pirinç, Yumurta, Un, Yağ, Nane, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "İZMİR KÖFTE",
+                    "cal": 197,
+                    "ingredients": "Dana eti, Yağ, Salça, Tuz, Karabiber, Yumurta, Kuru soğan, Ekmek, Maydanoz",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "SUPANGLE",
+                    "cal": 159,
+                    "ingredients": "Şeker, Un, Kakao, Nişasta, Yumurta, Vanilya",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-11-06": {
+            "ogle": [
                 {
                     "name": "MERCİMEK ÇORBA",
                     "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
-                    "name": "ANKARA TAVA",
-                    "cal": 283,
-                    "ingredients": "şehriye, et, yağ, tuz"
-                },
-                {
-                    "name": "ZEYTİNYAĞLI TAZE FASULYE",
-                    "cal": 232,
-                    "ingredients": ""
-                },
-                {
-                    "name": "YOĞURT",
-                    "cal": 130,
-                    "ingredients": ""
-                }
-            ]
-        },
-        "2026-11-19": {
-            "ogle": [
-                {
-                    "name": "MERCİMEK ÇORBA",
-                    "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
-                },
-                {
-                    "name": "SEBZE MUSAKKA",
-                    "cal": 365,
-                    "ingredients": "Dana Eti, patates, patlıcan ,kabak, sıvı yağ, salça, kuru soğan , yeşil biber,  tuz, karabiber"
-                },
-                {
-                    "name": "MAKARNA (SOSLU)",
-                    "cal": 206,
-                    "ingredients": "Makarna,salça,tuz,yağ"
-                },
-                {
-                    "name": "TULUMBA TATLISI",
-                    "cal": 420,
-                    "ingredients": "İrmik, yumurta, un, şeker,  limon suyu ,  kabartma tozu, sıvı yağ,"
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "YOĞURT ÇORBA",
-                    "cal": 160,
-                    "ingredients": ""
-                },
-                {
-                    "name": "TAVUK KAVURMA (KÖRİLİ)",
-                    "cal": 243,
-                    "ingredients": ""
+                    "name": "ÇOBAN KAVURMA",
+                    "cal": 370,
+                    "ingredients": "",
+                    "allergens": []
                 },
                 {
                     "name": "PİRİNÇ PİLAVI",
                     "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
-                },
-                {
-                    "name": "MEYVE",
-                    "cal": 65,
-                    "ingredients": ""
-                }
-            ]
-        },
-        "2026-11-27": {
-            "ogle": [
-                {
-                    "name": "PRENSES ÇORBA",
-                    "cal": 122,
-                    "ingredients": "tavuk göğsü, kuru soğan,un ,yumurta,havuç, tuz, karabiber, limon suyu"
-                },
-                {
-                    "name": "ETLİ TÜRLÜ",
-                    "cal": 221,
-                    "ingredients": "Dana Eti, salça, Kuru Soğan, Patlıcan patates, yağ, havuç, tuz, karabiber"
-                },
-                {
-                    "name": "PİRİNÇ PİLAVI",
-                    "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
-                },
-                {
-                    "name": "İRMİK HELVASI",
-                    "cal": 532,
-                    "ingredients": "İrmik, Süt, Şeker, Yağ, Tarçın"
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "TEL ŞEHRİYE ÇORBA",
-                    "cal": 125,
-                    "ingredients": "Tel şehriye,salça,yağ,tuz"
-                },
-                {
-                    "name": "BİBER DOLMA",
-                    "cal": 166,
-                    "ingredients": "Dolmalık Bİber, Dana Eti, kuru soğan, salça ,sıvı yağ, pirinç ,tuz, kimyon, karabiber"
-                },
-                {
-                    "name": "MAKARNA (PEYNİRLİ)",
-                    "cal": 308,
-                    "ingredients": ""
-                },
-                {
-                    "name": "YOĞURT",
-                    "cal": 130,
-                    "ingredients": ""
-                }
-            ]
-        },
-        "2026-11-17": {
-            "ogle": [
-                {
-                    "name": "EZOGELİN ÇORBA",
-                    "cal": 132,
-                    "ingredients": "Pirinç,mercimek,un,yağ,tuz,limon,karabiber,salça,nane"
-                },
-                {
-                    "name": "TERBİYELİ KÖFTE",
-                    "cal": 244,
-                    "ingredients": ""
-                },
-                {
-                    "name": "BULGUR PİLAVI",
-                    "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
-                },
-                {
-                    "name": "MEYVE",
-                    "cal": 65,
-                    "ingredients": ""
-                }
-            ],
-            "aksam": [
-                {
-                    "name": "TEL ŞEHRİYE ÇORBA",
-                    "cal": 125,
-                    "ingredients": "Tel şehriye,salça,yağ,tuz"
-                },
-                {
-                    "name": "FIRIN TAVUK",
-                    "cal": 465,
-                    "ingredients": "Tavuk but,salça,tuz.yağ,kekik,patates,karabiber"
-                },
-                {
-                    "name": "PİRİNÇ PİLAVI",
-                    "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
                 },
                 {
                     "name": "AYRAN",
                     "cal": 56,
-                    "ingredients": "Yoğurt,tuz,su"
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "NOHUT",
+                    "cal": 285,
+                    "ingredients": "Nohut, Dana eti, Salça, K.soğan, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-11-09": {
+            "ogle": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ET DÖNER",
+                    "cal": 239,
+                    "ingredients": "Dana eti, Tuz, Pulbiber, Karabiber, Salça, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "KURU FASULYE",
+                    "cal": 267,
+                    "ingredients": "Kuru fasülye, Et, K.soğan, Salça, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-11-10": {
+            "ogle": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "ETLİ TÜRLÜ",
+                    "cal": 221,
+                    "ingredients": "Dana eti, Salça, Kuru soğan, Patlıcan patates, Yağ, Havuç, Tuz, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "FIRIN MAKARNA",
+                    "cal": 292,
+                    "ingredients": "Makarna, Yumurta, Süt, K.peynir, Yağ, Tuz, Un, Maydonoz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "CACIK",
+                    "cal": 128,
+                    "ingredients": "Yoğurt, Salatalık, Tuz, K.nane, Z.yağ",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "İÇLİ KÖFTE",
+                    "cal": 320,
+                    "ingredients": "Köftelik bulgur, Kıyma, Soğan, Pulbiber, Karabiber, Kimyon, Sıvı yağ, Salça",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "YOĞURT",
+                    "cal": 130,
+                    "ingredients": "",
+                    "allergens": [
+                        4
+                    ]
                 }
             ]
         },
@@ -834,90 +529,656 @@
                 {
                     "name": "EZOGELİN ÇORBA",
                     "cal": 132,
-                    "ingredients": "Pirinç,mercimek,un,yağ,tuz,limon,karabiber,salça,nane"
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "TAVUK SOTE",
                     "cal": 288,
-                    "ingredients": "Tavuk eti,çarliston  biber, Domates, Kuru Soğan, Salça, sıvı yağ, tuz, karabiber"
+                    "ingredients": "Tavuk eti, Çarliston  biber, Domates, Kuru soğan, Salça, Sıvı yağ, Tuz, Karabiber",
+                    "allergens": []
                 },
                 {
                     "name": "BULGUR PİLAVI",
                     "cal": 169,
-                    "ingredients": "Bulgur, salça,domates,biber, kuru soğan, tuz,karabiber"
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "MEYVE",
                     "cal": 65,
-                    "ingredients": ""
+                    "ingredients": "",
+                    "allergens": []
                 }
             ],
             "aksam": [
                 {
                     "name": "TEL ŞEHRİYE ÇORBA",
                     "cal": 125,
-                    "ingredients": "Tel şehriye,salça,yağ,tuz"
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "ETLİ PATATES YEMEĞİ",
                     "cal": 400,
-                    "ingredients": "Patates, Et, Kuru Soğan, Sıvı Yağ, Salça, Karabiber, Pulbiber , Tuz"
+                    "ingredients": "Patates, Et, Kuru soğan, Sıvı yağ, Salça, Karabiber, Pulbiber, Tuz",
+                    "allergens": []
                 },
                 {
                     "name": "MAKARNA (PEYNİRLİ)",
                     "cal": 308,
-                    "ingredients": ""
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        4
+                    ]
                 },
                 {
                     "name": "MEŞRUBAT",
                     "cal": 60,
-                    "ingredients": ""
+                    "ingredients": "",
+                    "allergens": []
                 }
             ]
         },
-        "2026-11-02": {
+        "2026-11-12": {
+            "ogle": [
+                {
+                    "name": "SEBZE ÇORBA",
+                    "cal": 114,
+                    "ingredients": "Havuç, Patates, Bezelye, Un, Yumurta, Süt, Yağ, Tuz, Karabiber, Limon suyu",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "İZMİR KÖFTE",
+                    "cal": 197,
+                    "ingredients": "Dana eti, Yağ, Salça, Tuz, Karabiber, Yumurta, Kuru soğan, Ekmek, Maydanoz",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "MISIRLI PİLAV",
+                    "cal": 336,
+                    "ingredients": "Pirinç, Sıvı yağ, Mısır, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "ŞEKERPARE",
+                    "cal": 420,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "FIRIN TAVUK",
+                    "cal": 465,
+                    "ingredients": "Tavuk but, Salça, Tuz.yağ, Kekik, Patates, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ŞEKERPARE",
+                    "cal": 420,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-11-13": {
             "ogle": [
                 {
                     "name": "MERCİMEK ÇORBA",
                     "cal": 137,
-                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz"
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
-                    "name": "TAVUK DÖNER",
-                    "cal": 149,
-                    "ingredients": "Tavuk eti, salça, sıvı yağ, karabiber , tuz"
+                    "name": "NOHUT",
+                    "cal": 285,
+                    "ingredients": "Nohut, K. soğan, Et, Sıvı yağ, Salça, Karabiber, Pulbiber, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "YOĞURT",
+                    "cal": 130,
+                    "ingredients": "",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "GÜVEÇ",
+                    "cal": 148,
+                    "ingredients": "Patlıcan, Patates, Dana eti, Kuru soğan, Sıvı yağ, Salça, Kaşar peyniri, Karabiber, Pulbiber, Tuz",
+                    "allergens": [
+                        4
+                    ]
+                },
+                {
+                    "name": "ERİŞTE (SADE)",
+                    "cal": 244,
+                    "ingredients": "",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "CACIK",
+                    "cal": 128,
+                    "ingredients": "Yoğurt, Salatalık, Tuz, K.nane, Z.yağ",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-11-16": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ETLİ PATATES YEMEĞİ",
+                    "cal": 400,
+                    "ingredients": "Patates, Et, Kuru soğan, Sıvı yağ, Salça, Karabiber, Pulbiber, Tuz",
+                    "allergens": []
                 },
                 {
                     "name": "PİRİNÇ PİLAVI",
                     "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
                 },
                 {
                     "name": "AYRAN",
                     "cal": 56,
-                    "ingredients": "Yoğurt,tuz,su"
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MAHLUTA ÇORBA",
+                    "cal": 161,
+                    "ingredients": "K.mercimek, Pirinç, Un, Yağ, Salça, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "HASAN PAŞA KÖFTE",
+                    "cal": 282,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEŞRUBAT",
+                    "cal": 60,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-11-17": {
+            "ogle": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "TERBİYELİ KÖFTE",
+                    "cal": 244,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "TEL ŞEHRİYE ÇORBA",
+                    "cal": 125,
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "FIRIN TAVUK",
+                    "cal": 465,
+                    "ingredients": "Tavuk but, Salça, Tuz.yağ, Kekik, Patates, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-11-18": {
+            "ogle": [
+                {
+                    "name": "TEL ŞEHRİYE ÇORBA",
+                    "cal": 125,
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "FIRIN TAVUK",
+                    "cal": 465,
+                    "ingredients": "Tavuk but, Salça, Tuz.yağ, Kekik, Patates, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "GÖKKUŞAĞI PİLAVI",
+                    "cal": 306,
+                    "ingredients": "Pirinç, Yağ, Bezelye, Havuç, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "SALATA",
+                    "cal": 90,
+                    "ingredients": "Marul, Havuç, Z.y, Tuz, Limon",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "SEBZE ÇORBA",
+                    "cal": 114,
+                    "ingredients": "Havuç, Patates, Bezelye, Un, Yumurta, Süt, Yağ, Tuz, Karabiber, Limon suyu",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "ÇOBAN KAVURMA",
+                    "cal": 370,
+                    "ingredients": "Dana eti, K. soğan, Patates, Biber, Sıvı yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "SÜTLAÇ",
+                    "cal": 268,
+                    "ingredients": "Süt, Şeker, Pirinç, Nişasta, Tarçın, Vanilya",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-11-19": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "SEBZE MUSAKKA",
+                    "cal": 365,
+                    "ingredients": "Dana eti, Patates, Patlıcan, Kabak, Sıvı yağ, Salça, Kuru soğan, Yeşil biber, Tuz, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "MAKARNA (SOSLU)",
+                    "cal": 206,
+                    "ingredients": "Makarna, Salça, Tuz, Yağ",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "TULUMBA TATLISI",
+                    "cal": 420,
+                    "ingredients": "İrmik, Yumurta, Un, Şeker, Limon suyu, Kabartma tozu, Sıvı yağ",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "YOĞURT ÇORBA",
+                    "cal": 160,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "TAVUK KAVURMA (KÖRİLİ)",
+                    "cal": 243,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-11-20": {
+            "ogle": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "KURU FASULYE",
+                    "cal": 267,
+                    "ingredients": "Dana eti, Yağ, Biber, Domates, Kuru soğan, Salça, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MISIRLI PİLAV",
+                    "cal": 336,
+                    "ingredients": "Pirinç, Sıvı yağ, Mısır, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "CACIK",
+                    "cal": 128,
+                    "ingredients": "Yoğurt, Salatalık, Tuz, K.nane, Z.yağ",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ANKARA TAVA",
+                    "cal": 283,
+                    "ingredients": "Şehriye, Et, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ZEYTİNYAĞLI TAZE FASULYE",
+                    "cal": 232,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "YOĞURT",
+                    "cal": 130,
+                    "ingredients": "",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-11-23": {
+            "ogle": [
+                {
+                    "name": "TEL ŞEHRİYE ÇORBA",
+                    "cal": 125,
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "NOHUT",
+                    "cal": 285,
+                    "ingredients": "Nohut, K. soğan, Et, Sıvı yağ, Salça, Karabiber, Pulbiber, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "PATATES MUSAKKA",
+                    "cal": 468,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "MAKARNA(SADE)",
+                    "cal": 280,
+                    "ingredients": "Makarna, Sıvı yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "HAYDARİ",
+                    "cal": 134,
+                    "ingredients": "Yoğurt, Kuru nane, Zeytinyağı",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-11-24": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "KÖFTE PATATES",
+                    "cal": 150,
+                    "ingredients": "Köfte, Patates, Yağ, Tuz",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "SALATA",
+                    "cal": 90,
+                    "ingredients": "Marul, Havuç, Z.y, Tuz, Limon",
+                    "allergens": []
                 }
             ],
             "aksam": [
                 {
                     "name": "DOMATES ÇORBA",
                     "cal": 160,
-                    "ingredients": "Un, salça, yağ, tuz, süt, kaşar peyniri"
+                    "ingredients": "Un, Salça, Yağ, Tuz, Süt, Kaşar peyniri",
+                    "allergens": [
+                        1,
+                        4
+                    ]
                 },
                 {
-                    "name": "KURU FASULYE",
-                    "cal": 267,
-                    "ingredients": "Kuru fasülye,et,k.soğan,salça,tuz,yağ"
+                    "name": "ELBASAN TAVA (TAVUK)",
+                    "cal": 306,
+                    "ingredients": "Tavuk göğüs, Un, Süt, Yumurta, Yağ, Tuz, Karabiber",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
                 },
                 {
-                    "name": "PİRİNÇ PİLAVI",
-                    "cal": 283,
-                    "ingredients": "PİRİNÇ, SIVI YAĞ, TUZ"
+                    "name": "MISIRLI PİLAV",
+                    "cal": 336,
+                    "ingredients": "Pirinç, Sıvı yağ, Mısır, Tuz",
+                    "allergens": []
                 },
                 {
                     "name": "MEYVE",
                     "cal": 65,
-                    "ingredients": ""
+                    "ingredients": "",
+                    "allergens": []
                 }
             ]
         },
@@ -926,49 +1187,1809 @@
                 {
                     "name": "EZOGELİN ÇORBA",
                     "cal": 132,
-                    "ingredients": "Pirinç,mercimek,un,yağ,tuz,limon,karabiber,salça,nane"
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "TAVUK FAJİTA",
                     "cal": 217,
-                    "ingredients": "Tavuk Göğüs, Havuç, Patates, Biber, K.Soğan, Tuz, Yağ"
+                    "ingredients": "Tavuk göğüs, Havuç, Patates, Biber, K.soğan, Tuz, Yağ",
+                    "allergens": []
                 },
                 {
                     "name": "NOHUTLU PİLAV",
                     "cal": 306,
-                    "ingredients": "Nohut,pirinç,yağ,tuz"
+                    "ingredients": "Nohut, Pirinç, Yağ, Tuz",
+                    "allergens": []
                 },
                 {
                     "name": "AYRAN",
                     "cal": 56,
-                    "ingredients": "Yoğurt,tuz,su"
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
                 }
             ],
             "aksam": [
                 {
                     "name": "YAYLA ÇORBA",
                     "cal": 98,
-                    "ingredients": "Yoğurt, Pirinç, Yumurta, Un, Yağ, Nane, Tuz"
+                    "ingredients": "Yoğurt, Pirinç, Yumurta, Un, Yağ, Nane, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
                 },
                 {
-                    "name": "KÖFTE  PATATES",
+                    "name": "KÖFTE PATATES",
                     "cal": 150,
-                    "ingredients": "köfte, patates, yağ, tuz"
+                    "ingredients": "Köfte, Patates, Yağ, Tuz",
+                    "allergens": [
+                        1,
+                        3
+                    ]
                 },
                 {
                     "name": "ERİŞTE (DOM. BİB.)",
                     "cal": 244,
-                    "ingredients": "Erişte, domates,biber, yağ,tuz"
+                    "ingredients": "Erişte, Domates, Biber, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
                 },
                 {
                     "name": "MEŞRUBAT",
                     "cal": 60,
-                    "ingredients": ""
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-11-26": {
+            "ogle": [
+                {
+                    "name": "YAYLA ÇORBA",
+                    "cal": 98,
+                    "ingredients": "Yoğurt, Pirinç, Yumurta, Un, Yağ, Nane, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "ANKARA TAVA",
+                    "cal": 283,
+                    "ingredients": "Şehriye, Et, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ZEYTİNYAĞLI TAZE FASULYE",
+                    "cal": 232,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "MEŞRUBAT",
+                    "cal": 60,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "SEBZE ÇORBA",
+                    "cal": 114,
+                    "ingredients": "Havuç, Patates, Bezelye, Un, Yumurta, Süt, Yağ, Tuz, Karabiber, Limon suyu",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "FIRIN TAVUK",
+                    "cal": 465,
+                    "ingredients": "Tavuk but, Salça, Tuz.yağ, Kekik, Patates, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "SALATA",
+                    "cal": 90,
+                    "ingredients": "Marul, Havuç, Z.y, Tuz, Limon",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-11-27": {
+            "ogle": [
+                {
+                    "name": "PRENSES ÇORBA",
+                    "cal": 122,
+                    "ingredients": "Tavuk göğsü, Kuru soğan, Un, Yumurta, Havuç, Tuz, Karabiber, Limon suyu",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "ETLİ TÜRLÜ",
+                    "cal": 221,
+                    "ingredients": "Dana eti, Salça, Kuru soğan, Patlıcan patates, Yağ, Havuç, Tuz, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "İRMİK HELVASI",
+                    "cal": 532,
+                    "ingredients": "İrmik, Süt, Şeker, Yağ, Tarçın",
+                    "allergens": [
+                        1,
+                        4,
+                        11
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "TEL ŞEHRİYE ÇORBA",
+                    "cal": 125,
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "BİBER DOLMA",
+                    "cal": 166,
+                    "ingredients": "Dolmalık biber, Dana eti, Kuru soğan, Salça, Sıvı yağ, Pirinç, Tuz, Kimyon, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "MAKARNA (PEYNİRLİ)",
+                    "cal": 308,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "YOĞURT",
+                    "cal": 130,
+                    "ingredients": "",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-11-30": {
+            "ogle": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "TAVUK DÖNER",
+                    "cal": 149,
+                    "ingredients": "Tavuk, Kırmızı biber, Yağ, Tuz, Salça",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "NOHUT",
+                    "cal": 285,
+                    "ingredients": "Nohut, K. soğan, Et, Sıvı yağ, Salça, Karabiber, Pulbiber, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "YOĞURT",
+                    "cal": 130,
+                    "ingredients": "",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-01": {
+            "ogle": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "KURU FASULYE",
+                    "cal": 267,
+                    "ingredients": "Dana eti, Yağ, Biber, Domates, Kuru soğan, Salça, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "Et Döner",
+                    "cal": 239,
+                    "ingredients": "Dana eti, Tuz, Pulbiber, Karabiber, Salça, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-02": {
+            "ogle": [
+                {
+                    "name": "TEL ŞEHRİYE ÇORBA",
+                    "cal": 125,
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "FIRIN TAVUK",
+                    "cal": 465,
+                    "ingredients": "Tavuk but, Salça, Tuz.yağ, Kekik, Patates, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "DOMATES ÇORBA",
+                    "cal": 160,
+                    "ingredients": "Un, Salça, Yağ, Tuz, Süt, Kaşar peyniri",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "PATATES OTURTMA",
+                    "cal": 460,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "MAKARNA (PEYNİRLİ)",
+                    "cal": 308,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "ŞEKERPARE",
+                    "cal": 420,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-03": {
+            "ogle": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "HASAN PAŞA KÖFTE",
+                    "cal": 282,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "ERİŞTE (DOM. BİB.)",
+                    "cal": 244,
+                    "ingredients": "Erişte, Domates, Biber, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ŞEKERPARE",
+                    "cal": 420,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ANKARA TAVA",
+                    "cal": 283,
+                    "ingredients": "Şehriye, Et, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ZEYTİNYAĞLI TAZE FASULYE",
+                    "cal": 232,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "HAYDARİ",
+                    "cal": 134,
+                    "ingredients": "Yoğurt, Kuru nane, Zeytinyağı",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-04": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ETLİ PATATES YEMEĞİ",
+                    "cal": 400,
+                    "ingredients": "Patates, Et, Kuru soğan, Sıvı yağ, Salça, Karabiber, Pulbiber, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEŞRUBAT",
+                    "cal": 60,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "KURU FASULYE",
+                    "cal": 267,
+                    "ingredients": "Dana eti, Yağ, Biber, Domates, Kuru soğan, Salça, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-07": {
+            "ogle": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "Et Döner",
+                    "cal": 239,
+                    "ingredients": "Dana eti, Tuz, Pulbiber, Karabiber, Salça, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "DOMATES ÇORBA",
+                    "cal": 160,
+                    "ingredients": "Un, Salça, Yağ, Tuz, Süt, Kaşar peyniri",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "KURU FASULYE",
+                    "cal": 267,
+                    "ingredients": "Dana eti, Yağ, Biber, Domates, Kuru soğan, Salça, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-08": {
+            "ogle": [
+                {
+                    "name": "TEL ŞEHRİYE ÇORBA",
+                    "cal": 125,
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "İZMİR KÖFTE",
+                    "cal": 197,
+                    "ingredients": "Dana eti, Yağ, Salça, Tuz, Karabiber, Yumurta, Kuru soğan, Ekmek, Maydanoz",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "MAKARNA (PEYNİRLİ)",
+                    "cal": 308,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "CACIK",
+                    "cal": 128,
+                    "ingredients": "Yoğurt, Salatalık, Tuz, K.nane, Z.yağ",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "KAĞIT KEBABI (ET)",
+                    "cal": 139,
+                    "ingredients": "Dana eti, Bezelye, Havuç, K.soğan, Salça, Yağ, Tuz, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-09": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "TAVUK FAJİTA",
+                    "cal": 217,
+                    "ingredients": "Tavuk göğüs, Havuç, Patates, Biber, K.soğan, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEŞRUBAT",
+                    "cal": 60,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "YAYLA ÇORBA",
+                    "cal": 98,
+                    "ingredients": "Yoğurt, Pirinç, Yumurta, Un, Yağ, Nane, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "HASAN PAŞA KÖFTE",
+                    "cal": 282,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "MAKARNA(SADE)",
+                    "cal": 280,
+                    "ingredients": "Makarna, Sıvı yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-10": {
+            "ogle": [
+                {
+                    "name": "YOĞURT ÇORBA",
+                    "cal": 160,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "PATATES MUSAKKA",
+                    "cal": 468,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "KÖYLÜ ÇORBA",
+                    "cal": 160,
+                    "ingredients": "Erişte, Un, Salça, Yumurta, Yağ, Tuz",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "TAVUK SOTE",
+                    "cal": 288,
+                    "ingredients": "Tavuk eti, Çarliston  biber, Domates, Kuru soğan, Salça, Sıvı yağ, Tuz, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "MAKARNA (PEYNİRLİ)",
+                    "cal": 308,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "CACIK",
+                    "cal": 128,
+                    "ingredients": "Yoğurt, Salatalık, Tuz, K.nane, Z.yağ",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-11": {
+            "ogle": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "NOHUT",
+                    "cal": 285,
+                    "ingredients": "Nohut, Dana eti, Salça, K.soğan, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "KAZANDİBİ",
+                    "cal": 280,
+                    "ingredients": "",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "İÇLİ KÖFTE",
+                    "cal": 320,
+                    "ingredients": "Köftelik bulgur, Kıyma, Soğan, Pulbiber, Karabiber, Kimyon, Sıvı yağ, Salça",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "MAKARNA (SOSLU)",
+                    "cal": 206,
+                    "ingredients": "Makarna, Salça, Tuz, Yağ",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEŞRUBAT",
+                    "cal": 60,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-14": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "TAVUK DÖNER",
+                    "cal": 149,
+                    "ingredients": "Tavuk, Kırmızı biber, Yağ, Tuz, Salça",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "HASAN PAŞA KÖFTE",
+                    "cal": 282,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-15": {
+            "ogle": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "GÜVEÇ",
+                    "cal": 148,
+                    "ingredients": "Patlıcan, Patates, Dana eti, Kuru soğan, Sıvı yağ, Salça, Kaşar peyniri, Karabiber, Pulbiber, Tuz",
+                    "allergens": [
+                        4
+                    ]
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "CACIK",
+                    "cal": 128,
+                    "ingredients": "Yoğurt, Salatalık, Tuz, K.nane, Z.yağ",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "DOMATES ÇORBA",
+                    "cal": 160,
+                    "ingredients": "Un, Salça, Yağ, Tuz, Süt, Kaşar peyniri",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "ÇITIR TAVUK",
+                    "cal": 150,
+                    "ingredients": "",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MAKARNA (SOSLU)",
+                    "cal": 206,
+                    "ingredients": "Makarna, Salça, Tuz, Yağ",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-16": {
+            "ogle": [
+                {
+                    "name": "DOMATES ÇORBA",
+                    "cal": 160,
+                    "ingredients": "Un, Salça, Yağ, Tuz, Süt, Kaşar peyniri",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "FIRIN TAVUK",
+                    "cal": 465,
+                    "ingredients": "Tavuk but, Salça, Tuz.yağ, Kekik, Patates, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "NOHUT",
+                    "cal": 285,
+                    "ingredients": "Nohut, Dana eti, Salça, K.soğan, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEŞRUBAT",
+                    "cal": 60,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-17": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "TAZE FASULYE",
+                    "cal": 200,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "SÜTLAÇ",
+                    "cal": 268,
+                    "ingredients": "Süt, Şeker, Pirinç, Nişasta, Tarçın, Vanilya",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ÇOBAN KAVURMA",
+                    "cal": 370,
+                    "ingredients": "Dana eti, K. soğan, Patates, Biber, Sıvı yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "SUPANGLE",
+                    "cal": 159,
+                    "ingredients": "Şeker, Un, Kakao, Nişasta, Yumurta, Vanilya",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-18": {
+            "ogle": [
+                {
+                    "name": "SEBZE ÇORBA",
+                    "cal": 114,
+                    "ingredients": "Havuç, Patates, Bezelye, Un, Yumurta, Süt, Yağ, Tuz, Karabiber, Limon suyu",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "PATATES OTURTMA",
+                    "cal": 460,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "HAYDARİ",
+                    "cal": 134,
+                    "ingredients": "Yoğurt, Kuru nane, Zeytinyağı",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "TAVUK SUYU ÇORBA",
+                    "cal": 117,
+                    "ingredients": "Tavuk göğüs, Un, Yumurta, Süt, Limon, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "BELEN TAVA",
+                    "cal": 221,
+                    "ingredients": "Dana eti, Kuru soğan, Patlıcan, Domates, Yeşil biber, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "CACIK",
+                    "cal": 128,
+                    "ingredients": "Yoğurt, Salatalık, Tuz, K.nane, Z.yağ",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-21": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "KURU FASULYE",
+                    "cal": 267,
+                    "ingredients": "Kuru fasülye, Et, K.soğan, Salça, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "CACIK",
+                    "cal": 128,
+                    "ingredients": "Yoğurt, Salatalık, Tuz, K.nane, Z.yağ",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "KÖFTE PATATES",
+                    "cal": 150,
+                    "ingredients": "Köfte, Patates, Yağ, Tuz",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "MAKARNA (SOSLU)",
+                    "cal": 206,
+                    "ingredients": "Makarna, Salça, Tuz, Yağ",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEŞRUBAT",
+                    "cal": 60,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-22": {
+            "ogle": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "İZMİR KÖFTE",
+                    "cal": 197,
+                    "ingredients": "Dana eti, Yağ, Salça, Tuz, Karabiber, Yumurta, Kuru soğan, Ekmek, Maydanoz",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ŞEKERPARE",
+                    "cal": 420,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "DOMATES ÇORBA",
+                    "cal": 160,
+                    "ingredients": "Un, Salça, Yağ, Tuz, Süt, Kaşar peyniri",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "ETLİ TÜRLÜ",
+                    "cal": 221,
+                    "ingredients": "Dana eti, Salça, Kuru soğan, Patlıcan patates, Yağ, Havuç, Tuz, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "SALATA",
+                    "cal": 90,
+                    "ingredients": "Marul, Havuç, Z.y, Tuz, Limon",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-23": {
+            "ogle": [
+                {
+                    "name": "SEBZE ÇORBA",
+                    "cal": 114,
+                    "ingredients": "Havuç, Patates, Bezelye, Un, Yumurta, Süt, Yağ, Tuz, Karabiber, Limon suyu",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "FIRIN TAVUK",
+                    "cal": 465,
+                    "ingredients": "Tavuk but, Salça, Tuz.yağ, Kekik, Patates, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "HAYDARİ",
+                    "cal": 134,
+                    "ingredients": "Yoğurt, Kuru nane, Zeytinyağı",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "NOHUT",
+                    "cal": 285,
+                    "ingredients": "Nohut, K. soğan, Et, Sıvı yağ, Salça, Karabiber, Pulbiber, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "YOĞURT",
+                    "cal": 130,
+                    "ingredients": "",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-24": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "PATATES MUSAKKA",
+                    "cal": 468,
+                    "ingredients": "",
+                    "allergens": []
+                },
+                {
+                    "name": "MAKARNA (PEYNİRLİ)",
+                    "cal": 308,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "YAYLA ÇORBA",
+                    "cal": 98,
+                    "ingredients": "Yoğurt, Pirinç, Yumurta, Un, Yağ, Nane, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "MİTİDE KÖFTE",
+                    "cal": 251,
+                    "ingredients": "Dana eti, Patates, Havuç, Bezelye, Kimyon, Karabiber, Yumurta, Kuru soğan, Maydanoz, Salça, Tuz, Yağ, Yumurta",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "MAKARNA (SOSLU)",
+                    "cal": 206,
+                    "ingredients": "Makarna, Salça, Tuz, Yağ",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-25": {
+            "ogle": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ELBASAN TAVA",
+                    "cal": 306,
+                    "ingredients": "Dana eti, Yumurta, Un, Süt, Sıvı yağ, Tuz",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ETLİ PATATES YEMEĞİ",
+                    "cal": 400,
+                    "ingredients": "Patates, Et, Kuru soğan, Sıvı yağ, Salça, Karabiber, Pulbiber, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "SALÇALI BULGUR PİLAVI",
+                    "cal": 180,
+                    "ingredients": "",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MEŞRUBAT",
+                    "cal": 60,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-28": {
+            "ogle": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "TAVUK DÖNER",
+                    "cal": 149,
+                    "ingredients": "Tavuk eti, Salça, Sıvı yağ, Karabiber, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "İRMİK HELVASI",
+                    "cal": 532,
+                    "ingredients": "İrmik, Süt, Şeker, Yağ, Tarçın",
+                    "allergens": [
+                        1,
+                        4,
+                        11
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "NOHUT",
+                    "cal": 285,
+                    "ingredients": "Nohut, Dana eti, Salça, K.soğan, Tuz, Yağ",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ]
+        },
+        "2026-12-29": {
+            "ogle": [
+                {
+                    "name": "TEL ŞEHRİYE ÇORBA",
+                    "cal": 125,
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "HASAN PAŞA KÖFTE",
+                    "cal": 282,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "TEL ŞEHRİYE ÇORBA",
+                    "cal": 125,
+                    "ingredients": "Tel şehriye, Salça, Yağ, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "BİBER DOLMA",
+                    "cal": 166,
+                    "ingredients": "Dolmalık biber, Dana eti, Kuru soğan, Salça, Sıvı yağ, Pirinç, Tuz, Kimyon, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "Z.Y BARBUNYA",
+                    "cal": 356,
+                    "ingredients": "Barbunya, Patates, Havuç, Salça, Yağ, Tuz, Limon, Maydanoz, K, Soğan",
+                    "allergens": []
+                },
+                {
+                    "name": "YOĞURT",
+                    "cal": 130,
+                    "ingredients": "",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-30": {
+            "ogle": [
+                {
+                    "name": "EZOGELİN ÇORBA",
+                    "cal": 132,
+                    "ingredients": "Pirinç, Mercimek, Un, Yağ, Tuz, Limon, Karabiber, Salça, Nane",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "TAVUK SOTE",
+                    "cal": 288,
+                    "ingredients": "Tavuk eti, Çarliston  biber, Domates, Kuru soğan, Salça, Sıvı yağ, Tuz, Karabiber",
+                    "allergens": []
+                },
+                {
+                    "name": "MAKARNA (SOSLU)",
+                    "cal": 206,
+                    "ingredients": "Makarna, Salça, Tuz, Yağ",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "CACIK",
+                    "cal": 128,
+                    "ingredients": "Yoğurt, Salatalık, Tuz, K.nane, Z.yağ",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "YOĞURTLU ŞEHRİYE ÇORBA",
+                    "cal": 100,
+                    "ingredients": "",
+                    "allergens": [
+                        1,
+                        4
+                    ]
+                },
+                {
+                    "name": "İZMİR KÖFTE",
+                    "cal": 197,
+                    "ingredients": "Dana eti, Yağ, Salça, Tuz, Karabiber, Yumurta, Kuru soğan, Ekmek, Maydanoz",
+                    "allergens": [
+                        1,
+                        3
+                    ]
+                },
+                {
+                    "name": "BULGUR PİLAVI",
+                    "cal": 169,
+                    "ingredients": "Bulgur, Salça, Domates, Biber, Kuru soğan, Tuz, Karabiber",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "KAZANDİBİ",
+                    "cal": 280,
+                    "ingredients": "",
+                    "allergens": [
+                        4
+                    ]
+                }
+            ]
+        },
+        "2026-12-31": {
+            "ogle": [
+                {
+                    "name": "SEBZE ÇORBA",
+                    "cal": 114,
+                    "ingredients": "Havuç, Patates, Bezelye, Un, Yumurta, Süt, Yağ, Tuz, Karabiber, Limon suyu",
+                    "allergens": [
+                        1,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "name": "KURU FASULYE",
+                    "cal": 267,
+                    "ingredients": "Dana eti, Yağ, Biber, Domates, Kuru soğan, Salça, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "PİRİNÇ PİLAVI",
+                    "cal": 283,
+                    "ingredients": "Pirinç, Sıvı yağ, Tuz",
+                    "allergens": []
+                },
+                {
+                    "name": "MEYVE",
+                    "cal": 65,
+                    "ingredients": "",
+                    "allergens": []
+                }
+            ],
+            "aksam": [
+                {
+                    "name": "MERCİMEK ÇORBA",
+                    "cal": 137,
+                    "ingredients": "Mercimek, Soğan, Un, Yağ, Limon, Tuz",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "ÇITIR TAVUK",
+                    "cal": 150,
+                    "ingredients": "",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "MAKARNA (SOSLU)",
+                    "cal": 206,
+                    "ingredients": "Makarna, Salça, Tuz, Yağ",
+                    "allergens": [
+                        1
+                    ]
+                },
+                {
+                    "name": "AYRAN",
+                    "cal": 56,
+                    "ingredients": "Yoğurt, Tuz, Su",
+                    "allergens": [
+                        4
+                    ]
                 }
             ]
         }
     },
     "announcements": [
+        {
+            "title": "02 Aralık 2026 Tarihli ve 33448 Resmi Gazetede Yayımlanan Öğretim Elemanı İlanı",
+            "date": "2 Aralık 2026 Çarşamba",
+            "category": "Genel Duyuru",
+            "url": "https://personel.yalova.edu.tr/Page/Duyuru/02-aralik-2026-tarihli-ve-33448-resmi-gazetede-yayimlanan-ogretim-elemani-ilani",
+            "original_url": "https://yalova.edu.tr/Page/Duyuru/02-aralik-2026-tarihli-ve-33448-resmi-gazetede-yayimlanan-ogretim-elemani-ilani",
+            "summary": "02 Aralık 2026 Tarihli ve 33448 Resmi Gazetede Yayımlanan Öğretim Elemanı İlanı için TIKLAYINIZ.",
+            "content_html": "<p>02 Aralık 2026 Tarihli ve 33448 Resmi Gazetede Yayımlanan Öğretim Elemanı İlanı için <a href=\"https://personel.yalova.edu.tr/Uploads/personel/files/document%20-%202026-12-01T134249_222.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">TIKLAYINIZ.</a></p>",
+            "attachments": [
+                {
+                    "label": "document   2026 12 01T134249 222 (PDF)",
+                    "url": "https://personel.yalova.edu.tr/Uploads/personel/files/document%20-%202026-12-01T134249_222.pdf",
+                    "type": "pdf"
+                }
+            ],
+            "images": []
+        },
         {
             "title": "TÜBİTAK  TEYDEB Destekleri Hakkında Bilgilendirme Toplantısı",
             "date": "28 Kasım 2026 Cumartesi",
@@ -1152,32 +3173,6 @@
                 }
             ],
             "images": []
-        },
-        {
-            "title": "Yalova Çalışma ve İş Kurumu İl Müdürlüğü ile Yalova Üniversitesi işbirliğinde İŞKUR Gençlik Programı (2026-2027 Eğitim Öğretim Yılı) uygulanacaktır.",
-            "date": "20 Ekim 2026 Salı",
-            "category": "Burs & Kariyer",
-            "url": "https://yalova.edu.tr/Page/Duyuru/yalova-calisma-ve-is-kurumu-il-mudurlugu-ile-yalova-universitesi-isbirliginde-iskur-genclik-programi-2026-2027-egitim-ogretim-yili-uygulanacaktir",
-            "original_url": "https://yalova.edu.tr/Page/Duyuru/yalova-calisma-ve-is-kurumu-il-mudurlugu-ile-yalova-universitesi-isbirliginde-iskur-genclik-programi-2026-2027-egitim-ogretim-yili-uygulanacaktir",
-            "summary": "Başvuru ve Sonuç Süreci: 24 Ekim 2026 (23:59) son başvuru. Seçmeler 27.10.2026 Tarihinde 10.00 ‘da Mehmet Okul Kongre ve Kültür Merkezi’nde noter kurası ile yapılır;...",
-            "content_html": "<p><b>Başvuru ve Sonuç Süreci:</b> 24 Ekim 2026 (23:59) son başvuru. Seçmeler 27.10.2026 Tarihinde 10.00 ‘da Mehmet Okul Kongre ve Kültür Merkezi’nde noter kurası ile yapılır; asil listeler inceleme ve kontrol işlemleri sonrasında kesinleşir. Çalışma dönemi: 09.11.2026 – 30.06.2027.</p>\n\n<p><b>Program Kapsamı (Faaliyet Alanları):</b><br/>\nSürdürülebilir Kampüs, Kampüs Altyapı ve Bakım, Sosyal ve Kültürel, Akademik ve İdari, Toplumsal Hizmet ve İşbirliği,<br/>\r\nÖğrenci Gelişim ve Uyum, Dijital Dönüşüm ve İnovasyon, Girişimcilik Ekosistemi faaliyetlerinin desteklenmesi.</p>\n<p><b>Portal Numaraları:</b> Başvuru yapacağınız uygulama alanına ait Portal No:</p>\n\n\n<p>Başvuru Kanalları ve Takvim</p>\n<ul>\n<li><b>Başvuru Adresi:</b> İŞKUR Gençlik Platformu (<a href=\"https://genclik.iskur.gov.tr/\" rel=\"noopener noreferrer\" target=\"_blank\">genclik.iskur.gov.tr</a>) ve <a href=\"https://www.iskur.gov.tr/\" rel=\"noopener noreferrer\" target=\"_blank\">iskur.gov.tr</a> adreslerindeki yönlendirme bağlantılarıyla e-Şube’den e-Devlet, <b>ALO 170</b> ve zorunlu durumlarda İŞKUR hizmet merkezlerinden başvuru yapılabilir (AKS’ye göre ikamet şartı aranmaz).</li>\n<li><b>Başvuru Dönemi:</b> 20.10.2026 – 24.10.2026 (23:59)</li>\n<li><b>Seçme Yöntemi:</b> Noter kurası (kura sonucunda oluşturulan asil listeler nihai liste olmayıp, gerekli inceleme ve kontrol işlemleri sonrasında kesinleşir)</li>\n<li><b>Çalışma Başlangıç:</b> 09.11.2026</li>\n<li><b>Çalışma Bitiş:</b> 30.06.2027</li>\n<li><b>Sonuç Duyurusu:</b> Üniversite tarafından duyurulacaktır.</li>\n</ul>\n\n<p>KATILIMCI ŞARTLARI</p>\n<ul>\n<li>Türkiye Cumhuriyeti vatandaşı olmak,</li>\n<li>Kuruma (İŞKUR) kayıtlı olmak,</li>\n<li>18 yaşını tamamlamış olmak,</li>\n<li>Yaşlılık veya malullük aylığı almamak,</li>\n<li>Program talep tarihinden önceki bir yıl içerisinde ve programın fiilen başlayacağı tarihe kadar yüklenicinin veya bağlı, ilgili, ilişkili ve yan kuruluşlarının çalışanı olmamak,</li>\n<li>Başvuru tarihinden önceki <b>son bir aylık</b> sürede 5510 sayılı Kanunun 4 üncü maddesi kapsamında sigortalı olarak bildirilmemiş olmak veya sigortalı sayılmamak,</li>\n<li>Başvuru tarihi itibarıyla 5510 sayılı Kanunun 5 inci maddesi kapsamında sigortalı olarak bildirilmemiş olmak veya sigortalı sayılmamak,</li>\n<li><b>Hane gelir şartını</b> sağlamak  </li>\n<li>Kurum tarafından sunulan aktif işgücü veya işsizlik sigortası programlarının yararlanıcısı olmamak,</li>\n<li>Yüklenici üniversitenin öğrencisi olmak (açık öğretim veya uzaktan öğretim öğrencisi olmamak, kaydını dondurmuş ve/veya pasif durumda olmamak).</li>\n<li>NOT:  Hane geliri Net üç asgari ücreti aşmamak.</li>\n</ul>\n\n<p>AKS’ye göre yerleşim yeri adresi veya diğer adres bilgisi yurtlar ve sığınma evleri ve benzeri toplu yaşam alanları olanlar ile 8/03/2012 tarihli ve 6284 sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun kapsamında kimlik bilgileri gizlenenler için hane gelir şartı aranmaz.</p>",
-            "attachments": [
-                {
-                    "label": "genclik.iskur.gov.tr",
-                    "url": "https://genclik.iskur.gov.tr/",
-                    "type": "link"
-                },
-                {
-                    "label": "iskur.gov.tr",
-                    "url": "https://www.iskur.gov.tr/",
-                    "type": "link"
-                }
-            ],
-            "images": [
-                "https://yalova.edu.tr/Uploads/www/files/WhatsApp%20Image%202026-10-21%20at%2015_04_46(1).jpeg",
-                "https://yalova.edu.tr/Uploads/www/files/Resim1.png",
-                "https://yalova.edu.tr/Uploads/www/files/WhatsApp%20Image%202026-10-20%20at%2015_03_37.jpeg"
-            ]
         }
     ],
     "comments": {}

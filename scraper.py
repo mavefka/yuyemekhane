@@ -277,80 +277,104 @@ def fetch_and_combine_menus():
     else:
         hedef_tarihler.append((str(now.year), str(now.month + 1)))
 
+    allergens_legend = {}
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    }
+
+    def parse_allergen_legend(msoup):
+        if allergens_legend:
+            return
+        for tr in msoup.select('#alerjen-listesi tbody tr'):
+            row_id = (tr.get('id') or '').strip()
+            if not row_id.startswith('alerjen-'):
+                continue
+            num = row_id.split('-', 1)[1].strip()
+            if not num.isdigit():
+                continue
+            name_el = tr.select_one('b')
+            desc_el = tr.select_one('.ym-lejant__tanim')
+            allergens_legend[num] = {
+                "name": name_el.get_text(" ", strip=True) if name_el else "",
+                "desc": desc_el.get_text(" ", strip=True) if desc_el else ""
+            }
+
     def get_menu_for_meal(meal_code, target_year, target_month):
-        print(f"Veri Çekiliyor -> Yıl: {target_year}, Ay: {target_month}, Öğün Kodu: {meal_code}")
-        data = {
-            "Yil": target_year,
-            "Ay": target_month,
-            "Ogun": meal_code
-        }
+        month_padded = str(target_month).zfill(2)
+        target_url = f"{MENU_URL.rstrip('/')}/menu/ay/{target_year}-{month_padded}-01/{meal_code}"
+        print(f"Veri Çekiliyor -> Yıl: {target_year}, Ay: {month_padded}, Öğün Kodu: {meal_code} ({target_url})")
 
         meal_data = {}
         try:
-            response = session.post(MENU_URL, data=data, verify=False, timeout=15)
+            response = session.get(target_url, headers=headers, verify=False, timeout=15)
             response.encoding = 'utf-8'
+            if response.status_code != 200:
+                print(f"Menü sayfası yanıt vermedi ({target_year}-{month_padded}, Öğün {meal_code}): HTTP {response.status_code}")
+                return meal_data
             msoup = BeautifulSoup(response.text, 'html.parser')
         except Exception as e:
-            print(f"Menü sayfası çekilemedi ({target_year}-{target_month}, Öğün {meal_code}): {e}")
+            print(f"Menü sayfası çekilemedi ({target_year}-{month_padded}, Öğün {meal_code}): {e}")
             return meal_data
 
-        home_table = msoup.find('ul', class_='home-table')
+        parse_allergen_legend(msoup)
 
-        if not home_table:
+        gunler = msoup.select('.ym-kart.ym-gun')
+        if not gunler:
             return meal_data
-
-        gunler = home_table.find_all('li', recursive=False)
 
         for gun in gunler:
-            span_tarih = gun.find('span')
-            if not span_tarih:
+            baslik_link = gun.select_one('a.ym-gun__baslik')
+            href = (baslik_link.get('href') or '').strip() if baslik_link else ''
+            date_match = re.search(r'(\d{4}-\d{2}-\d{2})', href)
+            if not date_match:
                 continue
 
-            raw_tarih = span_tarih.text.strip().split()
-            if len(raw_tarih) < 3:
-                continue
-
-            gun_no = raw_tarih[0].zfill(2)
-            ay_isim = raw_tarih[1]
-            yil_degeri = raw_tarih[2]
-
-            ay_no = AYLAR.get(ay_isim, "01")
-            formatted_date = f"{yil_degeri}-{ay_no}-{gun_no}"
-
+            formatted_date = date_match.group(1)
             yemekler_listesi = []
-            before_bg = gun.find('div', class_='before-bg')
 
-            if before_bg:
-                yemek_satirlari = before_bg.find('ul').find_all('li', recursive=False)
-                for satir in yemek_satirlari:
-                    if 'text-right' in satir.get('class', []):
-                        continue
+            for satir in gun.select('li.ym-yemek'):
+                btn = satir.select_one('button.ym-yemek__ad')
+                if not btn:
+                    continue
 
-                    raw_text = satir.text.strip()
-                    if not raw_text:
-                        continue
+                isim = re.sub(r'\s+', ' ', btn.get_text(" ", strip=True)).strip()
+                if not isim:
+                    continue
 
-                    try:
-                        isim_kism_ayri = raw_text.rsplit('(', 1)
-                        isim = isim_kism_ayri[0].strip()
-                        kalori = int(isim_kism_ayri[1].replace('Cal)', '').strip())
+                raw_kcal = (btn.get('data-kcal') or '').strip()
+                try:
+                    kalori = int(raw_kcal) if raw_kcal else 0
+                except ValueError:
+                    kalori = 0
 
-                        # İçindekiler kısmı (Tooltip)
-                        icindekiler = ""
-                        if satir.has_attr('data-original-title'):
-                            raw_title = satir['data-original-title']
-                            clean_title = re.sub(r'<[^>]+>', '', raw_title)
-                            icindekiler = clean_title.replace('İÇİNDEKİLER:', '').strip()
+                raw_malzeme = (btn.get('data-malzeme') or '').strip()
+                if raw_malzeme:
+                    malzeme_parts = [p.strip() for p in raw_malzeme.split('|') if p.strip()]
+                    icindekiler = ", ".join(malzeme_parts)
+                else:
+                    icindekiler = ""
 
-                        yemekler_listesi.append({
-                            "name": isim,
-                            "cal": kalori,
-                            "ingredients": icindekiler
-                        })
-                    except Exception:
-                        pass
+                raw_alerjen = btn.get('data-alerjen')
+                if raw_alerjen is None or raw_alerjen.strip() == '?':
+                    alerjenler = None
+                elif raw_alerjen.strip() == '':
+                    alerjenler = []
+                else:
+                    alerjenler = [
+                        int(part.strip())
+                        for part in raw_alerjen.split(',')
+                        if part.strip().isdigit()
+                    ]
 
-            meal_data[formatted_date] = yemekler_listesi
+                yemekler_listesi.append({
+                    "name": isim,
+                    "cal": kalori,
+                    "ingredients": icindekiler,
+                    "allergens": alerjenler
+                })
+
+            if yemekler_listesi:
+                meal_data[formatted_date] = yemekler_listesi
 
         return meal_data
 
@@ -396,6 +420,11 @@ def fetch_and_combine_menus():
 
     if not announcements_list:
         announcements_list = old_data.get('announcements', [])
+
+    if not allergens_legend and isinstance(old_data.get('allergens'), dict):
+        allergens_legend = old_data.get('allergens', {})
+
+    combined_database = dict(sorted(combined_database.items()))
 
     # Yorumları senkronize et ve kalıcı olarak arşivle (geçmiş 7 gün + gelecek 14 gün)
     raw_archive = old_data.get('comments', {}) if isinstance(old_data.get('comments'), dict) else {}
@@ -527,13 +556,14 @@ def fetch_and_combine_menus():
                 return ""
         return ""
 
+    reserved_author_re = re.compile(r'\b(admin|y[öo]netici|rekt[öo]rl[üu]k|moderat[öo]r|sks\s*daire|sistem|resmi\s*hesap)\b', re.IGNORECASE)
     target_comment_dates = [(now_dt + timedelta(days=d)).strftime("%Y-%m-%d") for d in range(-7, 15)]
 
     for c_date in target_comment_dates:
         for meal_key in ("ogle", "aksam"):
             slot_key = f"{c_date}_{meal_key}"
             topic = f"yuyemekhane_c_{c_date.replace('-', '_')}_{meal_key}"
-            existing_list = [item for item in comments_archive.get(slot_key, []) if isinstance(item, dict) and item.get("sig")]
+            existing_list = [item for item in comments_archive.get(slot_key, []) if isinstance(item, dict) and item.get("id")]
             # Mevcut arşivde ntfy bağlantısı olarak kalmış görsel varsa kalıcı base64'e dönüştür
             for ex_item in existing_list:
                 ex_img = ex_item.get("img", "")
@@ -568,7 +598,7 @@ def fetch_and_combine_menus():
                             if not isinstance(c_obj, dict):
                                 continue
 
-                            # Yönetici yorum silme komutu
+                            # Yönetici yorum silme komutu (yalnızca ECDSA imzalı yönetici silme komutları geçerlidir)
                             if c_obj.get("action") == "delete" and c_obj.get("targetId") and c_obj.get("sig"):
                                 target_id = str(c_obj.get("targetId"))
                                 if verify_admin_sig(f"DELETE|{slot_key}|{target_id}", c_obj.get("sig")):
@@ -577,10 +607,6 @@ def fetch_and_combine_menus():
 
                             c_id = str(c_obj.get("id") or ev.get("id") or "").strip()[:64]
                             if not c_id or c_id in seen_ids:
-                                continue
-
-                            sig_val = str(c_obj.get("sig") or "").strip()
-                            if not sig_val:
                                 continue
 
                             author = re.sub(r'[\x00-\x1f\x7f]', '', str(c_obj.get("author") or "")).strip()[:28]
@@ -614,9 +640,16 @@ def fetch_and_combine_menus():
                             img_val = c_obj.get("img", "")
                             has_img_flag = "1" if (isinstance(img_val, str) and bool(img_val.strip())) else "0"
 
-                            # Yönetici ECDSA imza doğrulaması (ts ve görsel varlığı dahil)
-                            approval_payload = f"APPROVE_V2|{slot_key}|{c_id}|{author}|{clean_rating or ''}|{text}|{clean_ts}|{has_img_flag}"
-                            if not verify_admin_sig(approval_payload, sig_val):
+                            # İsteğe bağlı yönetici imzası doğrulaması (sadece ayrılmış yönetici adlarına izin vermek için)
+                            sig_val = str(c_obj.get("sig") or "").strip()
+                            is_verified_admin = False
+                            if sig_val:
+                                approval_payload = f"APPROVE_V2|{slot_key}|{c_id}|{author}|{clean_rating or ''}|{text}|{clean_ts}|{has_img_flag}"
+                                is_verified_admin = verify_admin_sig(approval_payload, sig_val)
+                                if not is_verified_admin:
+                                    sig_val = ""
+
+                            if not is_verified_admin and reserved_author_re.search(author):
                                 continue
 
                             # Görsel doğrulaması (Parçalı ntfy.sh konusu, dosya veya veri URL'si + Magic-byte kontrolü)
@@ -639,9 +672,10 @@ def fetch_and_combine_menus():
                                 "text": text,
                                 "img": clean_img,
                                 "time": clean_time,
-                                "ts": clean_ts,
-                                "sig": sig_val
+                                "ts": clean_ts
                             }
+                            if sig_val:
+                                sanitized_entry["sig"] = sig_val
 
                             existing_list.append(sanitized_entry)
                             seen_ids.add(c_id)
@@ -661,57 +695,11 @@ def fetch_and_combine_menus():
             elif slot_key in comments_archive:
                 del comments_archive[slot_key]
 
-            # Onay bekleyen yorumların ve parçalı görsellerinin ntfy önbellek süresi (12 saat) dolmadan canlı tutulması
-            if c_date >= (now_dt - timedelta(days=4)).strftime("%Y-%m-%d"):
-                pending_topic = f"yuyemekhane_p_{c_date.replace('-', '_')}_{meal_key}"
-                try:
-                    p_resp = session.get(f"https://ntfy.sh/{pending_topic}/json?poll=1&since=all", timeout=5)
-                    if p_resp.status_code == 200 and p_resp.text.strip():
-                        p_lines = [ln for ln in p_resp.text.strip().splitlines() if ln.strip()][-60:]
-                        dismissed_p_ids = set()
-                        latest_pending_by_id = {}
-                        now_sec = int(now_ms // 1000)
-                        for p_ln in p_lines:
-                            try:
-                                p_ev = json.loads(p_ln)
-                                if p_ev.get("event") != "message" or not p_ev.get("message"):
-                                    continue
-                                p_obj = json.loads(p_ev.get("message"))
-                                if not isinstance(p_obj, dict):
-                                    continue
-                                if p_obj.get("action") == "dismiss" and p_obj.get("targetId") and p_obj.get("sig"):
-                                    t_id = str(p_obj.get("targetId"))
-                                    if verify_admin_sig(f"DISMISS|{slot_key}|{t_id}", p_obj.get("sig")):
-                                        dismissed_p_ids.add(t_id)
-                                    continue
-                                p_id = str(p_obj.get("id") or p_ev.get("id") or "").strip()[:64]
-                                if not p_id or p_id in seen_ids or p_id in deleted_ids:
-                                    continue
-                                latest_pending_by_id[p_id] = (int(p_ev.get("time", now_sec)), p_obj)
-                            except Exception:
-                                continue
-
-                        for p_id, (ev_time_sec, p_obj) in list(latest_pending_by_id.items())[-15:]:
-                            if p_id in dismissed_p_ids or p_id in seen_ids:
-                                continue
-                            # 5 saatten eski bekleyen yorumları ve görsellerini tazele (12 saatlik ntfy önbelleğinde kaybolmasın)
-                            if now_sec - ev_time_sec >= 18000:
-                                p_img = str(p_obj.get("img") or "").strip()
-                                if re.match(r'^https://ntfy\.sh/yuyemekhane_i_[A-Za-z0-9_-]{6,40}$', p_img):
-                                    full_durl = resolve_and_validate_image(p_img)
-                                    if full_durl:
-                                        chunk_size = 3500
-                                        parts = [full_durl[i:i + chunk_size] for i in range(0, len(full_durl), chunk_size)]
-                                        for idx_c, part_c in enumerate(parts):
-                                            session.post(p_img, data=json.dumps({"i": idx_c, "n": len(parts), "c": part_c}).encode('utf-8'), timeout=5)
-                                session.post(f"https://ntfy.sh/{pending_topic}", data=json.dumps(p_obj).encode('utf-8'), timeout=5)
-                except Exception:
-                    pass
-
     guncel_zaman = datetime.now().strftime("%d.%m.%Y")
 
     final_output = {
         "last_updated": guncel_zaman,
+        "allergens": allergens_legend,
         "menus": combined_database,
         "announcements": announcements_list,
         "comments": comments_archive
