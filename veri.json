@@ -1,5 +1,5 @@
 {
-    "last_updated": "03.12.2026",
+    "last_updated": "04.12.2026",
     "allergens": {
         "1": {
             "name": "Glüten",
@@ -2974,6 +2974,51 @@
     },
     "announcements": [
         {
+            "title": "Üniversite Seçmeli Dersleri (ÜSD) Mazeret Sınavı Hakkında",
+            "date": "3 Aralık 2026 Perşembe",
+            "category": "Öğrenci İşleri",
+            "url": "https://yalova.edu.tr/Page/Duyuru/universite-secmeli-dersleri-usd-mazeret-sinavi-hakkinda",
+            "original_url": "https://yalova.edu.tr/Page/Duyuru/universite-secmeli-dersleri-usd-mazeret-sinavi-hakkinda",
+            "summary": "Üniversite Seçmeli Dersleri (ÜSD) mazeret sınavına girecek öğrencilerimizin dikkatine; ÜSD mazeret sınavının tarihi, yapılacağı yer ve saati ile dersi veren öğretim...",
+            "content_html": "<p>Üniversite Seçmeli Dersleri (ÜSD) mazeret sınavına girecek öğrencilerimizin dikkatine;</p>\n<p>ÜSD mazeret sınavının tarihi, yapılacağı yer ve saati ile dersi veren öğretim elemanlarına ilişkin bilgiler aşağıdaki listede belirtilmiştir.</p>\n<p>Öğrencilerimizin, sınav öncesinde ilgili listeyi dikkatlice inceleyerek kayıtlı oldukları dersin sınav tarihini, saatini ve sınav yerini kontrol etmeleri önemle duyurulur.</p>\n<p>Tüm öğrencilerimize sınavlarında başarılar dileriz.</p>",
+            "attachments": [],
+            "images": []
+        },
+        {
+            "title": "2026 Uluslararası Öğrenci Memnuniyet Anketi",
+            "date": "3 Aralık 2026 Perşembe",
+            "category": "Genel Duyuru",
+            "url": "https://yalova.edu.tr/Page/Duyuru/2026-uluslararasi-ogrenci-memnuniyet-anketi",
+            "original_url": "https://yalova.edu.tr/Page/Duyuru/2026-uluslararasi-ogrenci-memnuniyet-anketi",
+            "summary": "Değerli Öğrencimiz, Sürekli iyileşen ve gelişen bir üniversite olma yolunda sizlerin görüş ve önerileri büyük önem taşıyor. Üniversitemizin geleceğini birlikte...",
+            "content_html": "<p>Değerli Öğrencimiz,</p>\n<p>Sürekli iyileşen ve gelişen bir üniversite olma yolunda sizlerin görüş ve önerileri büyük önem taşıyor. Üniversitemizin geleceğini birlikte şekillendirmek için 2026 Yılı Uluslararası Öğrenci Memnuniyet Anketi’ni 31 Aralık 2026 tarihine kadar doldurmanızı rica ediyor, değerli katkılarınız için teşekkür ediyorum.</p>\n<p>Ankete katılmak için <a href=\"https://bkys.yalova.edu.tr/anket/editAnketYeniCevap?id=1321581578\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p>Yalova Üniversitesi Rektörü</p>",
+            "attachments": [
+                {
+                    "label": "Ankete katılmak",
+                    "url": "https://bkys.yalova.edu.tr/anket/editAnketYeniCevap?id=1321581578",
+                    "type": "link"
+                }
+            ],
+            "images": []
+        },
+        {
+            "title": "Öğrenci Memnuniyet Anketi",
+            "date": "3 Aralık 2026 Perşembe",
+            "category": "Genel Duyuru",
+            "url": "https://yalova.edu.tr/Page/Duyuru/ogrenci-memnuniyet-anketi-3",
+            "original_url": "https://yalova.edu.tr/Page/Duyuru/ogrenci-memnuniyet-anketi-3",
+            "summary": "Değerli Öğrencilerimiz, Sürekli iyileşen ve gelişen bir üniversite olma yolunda sizlerin görüş ve önerileri büyük önem taşıyor. Üniversitemizin geleceğini birlikte...",
+            "content_html": "<p>Değerli Öğrencilerimiz,</p>\n<p>Sürekli iyileşen ve gelişen bir üniversite olma yolunda sizlerin görüş ve önerileri büyük önem taşıyor. Üniversitemizin geleceğini birlikte şekillendirmek için 2026 Yılı Öğrenci Memnuniyet Anketi’ni 31 Aralık 2026 tarihine kadar doldurmanızı rica ediyor, değerli katkılarınız için teşekkür ediyorum.</p>\n<p>Ankete katılmak için <a href=\"https://bkys.yalova.edu.tr/anket/editAnketYeniCevap?id=1264771597\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p>Yalova Üniversitesi Rektörü</p>",
+            "attachments": [
+                {
+                    "label": "Ankete katılmak",
+                    "url": "https://bkys.yalova.edu.tr/anket/editAnketYeniCevap?id=1264771597",
+                    "type": "link"
+                }
+            ],
+            "images": []
+        },
+        {
             "title": "02 Aralık 2026 Tarihli ve 33448 Resmi Gazetede Yayımlanan Öğretim Elemanı İlanı",
             "date": "2 Aralık 2026 Çarşamba",
             "category": "Genel Duyuru",
@@ -3076,100 +3121,6 @@
                     "label": "https://turnaportal.ua.gov.tr/",
                     "url": "https://turnaportal.ua.gov.tr/",
                     "type": "link"
-                }
-            ],
-            "images": []
-        },
-        {
-            "title": "İşkur Gençlik Programı Yedek Aday Başvuru Süreci Hakkında Duyuru",
-            "date": "9 Kasım 2026 Pazartesi",
-            "category": "Burs & Kariyer",
-            "url": "https://sks.yalova.edu.tr/Page/Duyuru/iskur-genclik-programi-yedek-aday-basvuru-sureci-hakkinda-duyuru",
-            "original_url": "https://yalova.edu.tr/Page/Duyuru/iskur-genclik-programi-yedek-aday-basvuru-sureci-hakkinda-duyuru",
-            "summary": "İŞKUR GENÇLİK PROGRAMI YEDEK ADAY BAŞVURU SÜRECİ HAKKINDA DUYURU Yalova Üniversitesi ile Yalova Çalışma ve İş Kurumu (İŞKUR) İl Müdürlüğü iş birliğinde yürütülen \"İŞKUR...",
-            "content_html": "<p><b>İŞKUR GENÇLİK PROGRAMI YEDEK ADAY BAŞVURU SÜRECİ HAKKINDA DUYURU</b></p>\n<p>Yalova Üniversitesi ile Yalova Çalışma ve İş Kurumu (İŞKUR) İl Müdürlüğü iş birliğinde yürütülen \"İŞKUR Gençlik Programı\" kapsamında, noter huzurunda ve şeffaflık ilkesiyle gerçekleştirilen kura çekimi sonucunda belirlenen yedek adaylarımızın başvuru süreci resmi olarak başlamıştır.</p>\n<p>Yayınlanan listede <b>yedek aday</b> statüsünde yer alan kişilerin, kayıt işlemlerini tamamlayabilmeleri için aşağıda belirtilen evrakları eksiksiz bir şekilde hazırlayarak, en geç <b>11 Kasım 2026 Çarşamba günü saat 17.00’ye kadar</b> şahsen müracaat etmeleri büyük önem arz etmektedir.</p>\n<p>Başvuru teslim yerleri, adayların görev alacakları birimlere göre şu şekilde düzenlenmiştir:</p>\n<ul>\n<li>\n<p><b>Merkez Kampüs İçin:</b> Başvurular, Rektörlük Binamız bünyesinde hizmet veren <b>Sağlık, Kültür ve Spor Daire Başkanlığına</b> yapılacaktır.</p>\n</li>\n<li>\n<p><b>Diğer Birimler İçin:</b> Merkez kampüs dışındaki birimler için kuraya katılan adayların, başvurularını doğrudan ilgili <b>Meslek Yüksekokulu Müdürlüklerine</b> yapmaları gerekmektedir.</p>\n</li>\n</ul>\n<p><b>Önemli Not:</b> Belirtilen tarih ve saatten sonra yapılacak başvurular ile eksik evrakla gerçekleştirilen müracaatlar, program işleyişi gereği değerlendirmeye alınamayacaktır. Adaylarımızın mağduriyet yaşamamaları adına başvuru takvimine ve evrak teslim kurallarına azami özen göstermeleri rica olunur.<br/>\n<br/>\r\n </p>",
-            "attachments": [],
-            "images": []
-        },
-        {
-            "title": "Üniversite Seçmeli Dersleri (ÜSD) Sınavı Hakkında",
-            "date": "6 Kasım 2026 Cuma",
-            "category": "Öğrenci İşleri",
-            "url": "https://yalova.edu.tr/Page/Duyuru/universite-secmeli-dersleri-usd-sinavi-hakkinda",
-            "original_url": "https://yalova.edu.tr/Page/Duyuru/universite-secmeli-dersleri-usd-sinavi-hakkinda",
-            "summary": "Üniversite Seçmeli Dersleri (ÜSD) sınavı, 13 Kasım 2026 Cuma günü saat 15.00'te gerçekleştirilecektir. Sınavın yapılacağı yer, ilgili öğretim elemanı ve gözetmen...",
-            "content_html": "<p>Üniversite Seçmeli Dersleri (ÜSD) sınavı, 13 Kasım 2026 Cuma günü saat 15.00'te gerçekleştirilecektir.</p>\n<p>Sınavın yapılacağı yer, ilgili öğretim elemanı ve gözetmen bilgileri aşağıda belirtilmiştir.</p>\n<p>Ayrıca, vize sınavı yapılmayacak olup ödev veya uygulama yoluyla değerlendirme yapacak öğretim elemanlarının listesi ekte sunulmuştur.</p>\n<p>Öğrencilerimizin sınav öncesinde duyuruyu dikkatle incelemeleri ve belirtilen sınav yerinde hazır bulunmaları önemle duyurulur.</p>\n<p>Tüm öğrencilerimize başarılar dileriz.</p>",
-            "attachments": [],
-            "images": []
-        },
-        {
-            "title": "İŞKUR Gençlik Programı Başvuru Sonuçları",
-            "date": "28 Ekim 2026 Çarşamba",
-            "category": "Burs & Kariyer",
-            "url": "https://yalova.edu.tr/Page/Duyuru/iskur-genclik-programi-basvuru-sonuclari-3",
-            "original_url": "https://yalova.edu.tr/Page/Duyuru/iskur-genclik-programi-basvuru-sonuclari-3",
-            "summary": "İŞKUR GENÇLİK PROGRAMI BAŞVURU SONUÇLARI Yalova Çalışma ve İş Kurumu Müdürlüğü ile Üniversitemiz arasında İŞKUR Gençlik Programı kazananları noter huzurunda çekilen kura...",
-            "content_html": "<p><b><u>İŞKUR GENÇLİK PROGRAMI BAŞVURU SONUÇLARI</u></b></p>\n<p><br/>\nYalova Çalışma ve İş Kurumu Müdürlüğü ile Üniversitemiz arasında İŞKUR Gençlik Programı  kazananları <b>noter huzurunda</b> çekilen kura ile belirlendi. <br/>\n<br/>\n<b>Kazanan asıl adayların en geç </b><b>03.11.2026 Salı Günü saat 17.00’ye kadar</b><b> aşağıda belirtilen evraklarla birlikte </b><b>Merkez Kampüs</b><b> birimi için Rektörlük Binasında bulunan Sağlık, Kültür ve Spor Daire Başkanlına, </b><b>diğer birimler için</b><b> ise başvuru yapılan ilgili Meslek Yüksek Okulu’na aşağıda listelenen evraklarla birlikte şahsen başvurmaları gerekmektedir.</b></p>\n\n<p><b>1-Nüfus cüzdanı fotokopisi</b></p>\n\n<p><b>1-Öğrenci Belgesi (E-Devlet üzerinden alınacak)</b></p>\n\n<p><b>2-Adli Sicil Belgesi (E-Devlet üzerinden alınacak)</b></p>\n\n<p><b>3-İkametgâh Belgesi (E-Devlet Tarihçeli alınacak)</b></p>\n<p><br/>\n<b>4-Vukuatlı Nüfus Kayıt Örneği (Aynı Hanede İkamet tüm bireyler için E-Devlet üzerinden alınacak)</b></p>\n<p><br/>\n<b>5-SGK Hizmet Dökümü (E-Devlet üzerinden alınacak ilk ve son sayfa alınacak.)</b></p>\n\n<p><b>6-Aynı hanede ikamet eden kişilerin yerleşim yerinde oturanlar belgesi (E-Devlet üzerinden alınacak)</b></p>\n\n<p><b>7- Aynı hanede ikamet den kişilerin SGK Hizmet Dökümü (E-Devlet üzerinden ilk ve son sayfaları alınacak)</b></p>\n<p><br/>\n<b>8-Hane Gelir Beyanı </b><b>(KYK Yurtlarında kalıp ikametgahını 20 Ekim 2026 tarihinden önce KYK yurduna aldırmış olanlar bu belgeden muaf olup, yurtta kaldığına dair belge ibraz etmek zorundadır. Ailesi ile ikamet edenler, KYK yurdunda kalıp ikametgahı ev olanlar ve özel yurt/ev/vb. kalanlar vukuatlı nüfus kayıt örneğindeki aile fertlerinin son aya ait maaş bordosu, gelir vergisi beyannamesi, gelir gösterici diğer belgeler vb. getirmesi gerekmektedir.)</b></p>\n\n<p><b>9-İŞKUR Gençlik Programı Katılımcı Taahhütnamesi (Başvuru esnasında ilgili birim tarafından düzenlenecektir.)</b></p>\n\n<p><b>10-Banka Hesap Bilgileri (</b><b><u>Yalnızca Vakıflar Bankasından</u></b><b> başvuran adayın adına açılmış hesap bilgileri)</b></p>\n<p><strong>11 - Sağlıkla ilgili olarak çalışmaya engel bir durum olmadığına dair belge.</strong></p>\n\n<p>Başvuru tarihinden önceki son 1 ay (20.09.2026 Tarihi) SGK kapsamında sigortalı çalışmamış olmanız gerekiyor.</p>\n\n<p>Bu madde, SGK'daki belirli sigortalılık türleriyle ilgilidir. Yalnızca başvuru günü değil, programın başlangıcında ve program boyunca da bu şartı sağlamanız gerekir.</p>\n\n<p><br/>\nYukarıda sayılan belgeler dışında aşağıdaki şartları sağlamayan adayların programa başvuruları kabul edilmeyecektir.<br/>\n<br/>\n<b>a) Türkiye Cumhuriyeti vatandaşı olmak:</b> Programa başvurduğu tarihte ve program süresince Türkiye Cumhuriyeti Devletine vatandaşlık bağıyla bağlı olmayı ifade eder. 25/9/1981 tarihli ve 2527 sayılı Türk Soylu Yabancıların Türkiye'de Meslek ve Sanatlarını Serbestçe Yapabilmelerine, Kamu, Özel Kuruluş veya İşyerlerinde Çalıştırılabilmelerine İlişkin Kanun hükümleri kapsamında olanlar için Türkiye Cumhuriyeti vatandaşı olma şartı aranmaz.</p>\n<p><br/>\n<b>b) Kuruma kayıtlı olmak: </b>Programa başvurduğu tarihte kişinin Kuruma kayıtlı olmasını ifade eder.</p>\n<p><br/>\n<b>c) 18 yaşını tamamlamış olmak:</b> Programa başvurduğu tarihte kişinin 18 yaşını tamamlayarak 19 yaşından gün almış olmasını ifade eder.</p>\n<p><br/>\n<b>ç) Yaşlılık veya malullük aylığı almamak</b>: Kişinin SGK sistemi üzerinden yapılacak sorgulamasında kendi sigortalılıkları nedeniyle sosyal güvenlik kanunları çerçevesinde yaşlılık, malullük veya vazife malullüğü aylığı bağlanmamış olmasını ifade eder. Ancak 5510 sayılı Kanunun 19 uncu maddesinin birinci fıkrası kapsamında sürekli iş göremezlik ödeneği alanlar ile ölüm aylığı alanlar programa başvuru yapabilir ve katılımcı olabilir.</p>\n\n<p><b>d) Program talep tarihinden önceki bir yıldan programın fiilen başlayacağı tarihe kadar yüklenicinin veya bağlı, ilgili, ilişkili ve yan kuruluşlarının çalışanı olmamak; </b>Talep Formunun doldurulduğu tarihten önceki bir yıldan programın fiilen başlayacağı tarihe kadarki süre içerisinde yüklenicinin veya bağlı, ilgili, ilişkili ve yan kuruluşlarının çalışanı olmamayı ifade eder.</p>\n\n<p><b>e) Başvuru tarihinden önceki son bir aylık sürede 5510 sayılı Kanunun 4 üncü maddesi kapsamında sigortalı olarak bildirilmemiş olmak veya sigortalı sayılmamak:</b> Kişinin SGK sistemi üzerinden yapılacak sorgulamasında veya belge ile yapılacak kontrollerde başvuru tarihinden önceki son bir aylık sürede sigortalı olmamasını ifade eder. Başvuranın programa katılımcı olarak seçilmesi durumunda program başlangıç tarihinde de bu şartı sağlaması gerekmektedir.</p>\n\n<p><b>f) Başvuru tarihi itibarıyla 5510 sayılı Kanunun 5 inci maddesi kapsamında sigortalı olarak bildirilmemiş olmak veya sigortalı sayılmamak:</b> Kişinin yalnızca başvuru yaptığı tarihte anılan madde kapsamında sigortalı sayılmamasını ifade eder. Başvuranın programa katılımcı olarak seçilmesi durumunda program başlangıç tarihinde ve program devam süresince bu şartı sağlaması gerekmektedir. </p>\n<p><br/>\r\n </p>\n<p><b>g) Hane gelir şartını sağlamak: </b>Başvuru tarihindeki AKS ’ye göre aynı adreste ikamet edenlerin, programa başlangıç tarihi dikkate alınarak ulaşılabilen en yakın döneme ait gelir getirici bir işte çalışma sonucu elde ettikleri aylık toplam kazançlarının asgari ücret tespit komisyonu tarafından belirlenen bir aylık asgari ücretin net tutarının üç (3) katını <b>(84.226,50 TL</b>) aşması halinde söz konusu adreste ikamet eden öğrenciler programa katılamaz. Yerleşim yeri adresi yurtlar ve sığınma evleri ve benzeri toplu yaşam alanları olanlar ile 8/03/2012 tarihli ve 6284 sayılı Ailenin Korunması ve Kadına Karşı Şiddetin Önlenmesine Dair Kanun kapsamında kimlik bilgileri gizlenenler için hane gelir şartı aranmaz.</p>\n<p> <br/>\n<b>h) Kurum tarafından sunulan aktif işgücü veya işsizlik sigortası programlarının yararlanıcısı olmamak: </b>Kurum tarafından sunulan aktif veya işsizlik sigortası programlarından yararlananlar programlara başvuru yapamayacağı gibi katılımcı da olamazlar. Programa devam ederken Kurum tarafından sunulan aktif işgücü veya işsizlik sigortası programlarının yararlanıcısı olduğu tespit edilenlerin programdan mazeretsiz nedenle ayrılışı yapılır.</p>\n\n<p><strong><u>Sonuçlar için tıklayınız</u></strong></p>\n\n<p><strong>1-Merkez Kampüs </strong></p>\n<p>   Asil İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/1-MERKEZ%20YERLE%C5%9EKE%20AS%C4%B0L%20KAZANANLAR.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p>  Yedek İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/1-MERKEZ%20YERLE%C5%9EKE%20YEDEK%20L%C4%B0STES%C4%B0.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ </strong></a></p>\n<p><strong>2) Yalova MYO</strong></p>\n<p>  Asil İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/2-YALOVA%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p>  Yedek İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/2-YALOVA%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ </strong></a></p>\n<p><strong>3) Çınarcık MYO</strong></p>\n<p>  Asil İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/3-%C3%87INARCIK%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p>  Yedek İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/3-%C3%87INARCIK%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ </strong></a></p>\n<p><strong>4) Armutlu MYO</strong></p>\n<p>  Asil İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/4-ARMUTLU%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p>  Yedek İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/4-ARMUTLU%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p><strong>5)Termal MYO</strong></p>\n<p>   Asil İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/5-TERMAL%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p>  Yedek İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/5-TERMAL%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p><strong>6) Altınova MYO</strong></p>\n<p>  Asil İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/6-ALTINOVA%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>\n<p>  Yedek İçin <a href=\"https://yalova.edu.tr/Uploads/www/files/6-ALTINOVA%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>TIKLAYINIZ</strong></a></p>",
-            "attachments": [
-                {
-                    "label": "1 MERKEZ YERLEŞKE ASİL KAZANANLAR (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/1-MERKEZ%20YERLE%C5%9EKE%20AS%C4%B0L%20KAZANANLAR.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "1 MERKEZ YERLEŞKE YEDEK LİSTESİ (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/1-MERKEZ%20YERLE%C5%9EKE%20YEDEK%20L%C4%B0STES%C4%B0.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "2 YALOVA MYO ASİL KAZANANLAR (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/2-YALOVA%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "2 YALOVA MYO YEDEK LİSTESİ (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/2-YALOVA%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "3 ÇINARCIK MYO ASİL KAZANANLAR (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/3-%C3%87INARCIK%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "3 ÇINARCIK MYO YEDEK LİSTESİ (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/3-%C3%87INARCIK%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "4 ARMUTLU MYO ASİL KAZANANLAR (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/4-ARMUTLU%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "4 ARMUTLU MYO YEDEK LİSTESİ (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/4-ARMUTLU%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "5 TERMAL MYO ASİL KAZANANLAR (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/5-TERMAL%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "5 TERMAL MYO YEDEK LİSTESİ (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/5-TERMAL%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "6 ALTINOVA MYO ASİL KAZANANLAR (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/6-ALTINOVA%20MYO%20AS%C4%B0L%20KAZANANLAR.pdf",
-                    "type": "pdf"
-                },
-                {
-                    "label": "6 ALTINOVA MYO YEDEK LİSTESİ (PDF)",
-                    "url": "https://yalova.edu.tr/Uploads/www/files/6-ALTINOVA%20MYO%20YEDEK%20L%C4%B0STES%C4%B0.pdf",
-                    "type": "pdf"
                 }
             ],
             "images": []
