@@ -286,8 +286,21 @@
             box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(15, 23, 42, 0.12) !important;
         }
 
-        /* Liquid Glass Sub-Cards (Food items, Announcement cards, Empty states) */
-        html[data-theme="light"] #foodList > li,
+        /* Compact Unified Food List (Liquid Glass Light Mode) */
+        html[data-theme="light"] #foodList {
+            background: rgba(255, 255, 255, 0.45) !important;
+            border-color: rgba(255, 255, 255, 0.82) !important;
+        }
+        html[data-theme="light"] #foodList > li {
+            background: transparent !important;
+            border-color: rgba(15, 23, 42, 0.08) !important;
+            box-shadow: none !important;
+        }
+        html[data-theme="light"] #foodList > li:hover {
+            background: rgba(255, 255, 255, 0.55) !important;
+            border-color: rgba(15, 23, 42, 0.08) !important;
+            box-shadow: none !important;
+        }
         html[data-theme="light"] #announcementsList > article,
         html[data-theme="light"] #announcementsList > div {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.46) 100%) !important;
@@ -296,7 +309,6 @@
                 inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
                 0 6px 18px -4px rgba(15, 23, 42, 0.06);
         }
-        html[data-theme="light"] #foodList > li:hover,
         html[data-theme="light"] #announcementsList > article:hover {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.70) 100%) !important;
             border-color: #ffffff !important;
@@ -305,19 +317,28 @@
                 0 10px 24px -6px rgba(15, 23, 42, 0.10);
         }
 
-        /* Liquid Glass Secondary Controls (Copy, External Link, Fire Icon Box, Search) */
+        /* Liquid Glass Secondary Controls (Copy, External Link, Fire Icon Box, Allergens, Search) */
         html[data-theme="light"] #copyMenuBtn,
         html[data-theme="light"] #officialAnnLink,
-        html[data-theme="light"] #calorieIconBox {
+        html[data-theme="light"] #openAllergensBtn,
+        html[data-theme="light"] #calorieBadgePill {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.56) 100%) !important;
             border-color: rgba(255, 255, 255, 0.88) !important;
             color: #1e293b !important;
             box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px -2px rgba(15, 23, 42, 0.07);
         }
         html[data-theme="light"] #copyMenuBtn:hover,
-        html[data-theme="light"] #officialAnnLink:hover {
+        html[data-theme="light"] #officialAnnLink:hover,
+        html[data-theme="light"] #openAllergensBtn:hover {
             background: rgba(255, 255, 255, 0.94) !important;
             color: #0f172a !important;
+        }
+        html[data-theme="light"] #siteFooterCaption {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #334155 !important;
+            border: 1px solid rgba(255, 255, 255, 0.82);
         }
 
         html[data-theme="light"] #aiButton,
@@ -745,95 +766,77 @@
 
     <!-- Minimalist Top Header: Logo + Mobile Icon Tab Switcher + Theme Toggle + GitHub Icon -->
     <header id="topHeader" class="sticky top-0 z-30 border-b border-white/[0.08] bg-black/85 backdrop-blur-2xl">
-        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 grid grid-cols-3 lg:flex lg:justify-between items-center">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-13 sm:h-15 py-2 grid grid-cols-3 lg:flex lg:justify-between items-center">
             <div class="flex items-center justify-self-start shrink-0">
                 <h1 class="sr-only">Yalova Üniversitesi Yemekhane ve Duyurular</h1>
-                <img id="headerLogo" src="logo.png" alt="Yalova Üniversitesi Logosu" width="48" height="48" fetchpriority="high" class="h-9 sm:h-11 w-auto object-contain transition-all duration-300" style="filter: brightness(0) invert(1);">
+                <img id="headerLogo" src="logo.png" alt="Yalova Üniversitesi Logosu" width="48" height="48" fetchpriority="high" class="h-8 sm:h-10 w-auto object-contain transition-all duration-300" style="filter: brightness(0) invert(1);">
             </div>
 
             <!-- Mobile View Switcher (Icon-Only Pill Segmented Control, Centered) -->
-            <nav id="mobileNavBar" aria-label="Bölüm Seçici" class="flex lg:hidden items-center justify-self-center p-1 rounded-full bg-[#050507] border border-white/[0.1]">
-                <button type="button" id="mobileTabMenu" aria-label="Yemek Menüsü" title="Yemek Menüsü" class="w-11 h-8 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-black shadow-sm flex items-center justify-center">
-                    <i class="fa-solid fa-utensils text-xs" aria-hidden="true"></i>
+            <nav id="mobileNavBar" aria-label="Bölüm Seçici" class="flex lg:hidden items-center justify-self-center p-0.5 rounded-full bg-[#050507] border border-white/[0.1]">
+                <button type="button" id="mobileTabMenu" aria-label="Yemek Menüsü" title="Yemek Menüsü" class="w-10 h-7 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-black shadow-sm flex items-center justify-center">
+                    <i class="fa-solid fa-utensils text-[11px]" aria-hidden="true"></i>
                 </button>
-                <button type="button" id="mobileTabAnnouncements" aria-label="Duyurular" title="Duyurular" class="w-11 h-8 rounded-full text-xs font-semibold transition-all duration-200 text-textSecondary hover:text-white flex items-center justify-center">
-                    <i class="fa-solid fa-bullhorn text-xs" aria-hidden="true"></i>
+                <button type="button" id="mobileTabAnnouncements" aria-label="Duyurular" title="Duyurular" class="w-10 h-7 rounded-full text-xs font-semibold transition-all duration-200 text-textSecondary hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-bullhorn text-[11px]" aria-hidden="true"></i>
                 </button>
             </nav>
 
             <!-- Theme Toggle (Left of GitHub) + GitHub Icon -->
             <div class="flex items-center justify-self-end gap-1.5 sm:gap-2 shrink-0">
-                <button type="button" id="themeToggleBtn" aria-label="Gece / Gündüz Temasını Değiştir" title="Gece / Gündüz Teması" class="header-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-textSecondary hover:text-white bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.09] transition active:scale-95">
-                    <i id="themeToggleIcon" class="fa-solid fa-sun text-sm transition-transform duration-300" aria-hidden="true"></i>
+                <button type="button" id="themeToggleBtn" aria-label="Gece / Gündüz Temasını Değiştir" title="Gece / Gündüz Teması" class="header-icon-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-textSecondary hover:text-white bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.09] transition active:scale-95">
+                    <i id="themeToggleIcon" class="fa-solid fa-sun text-xs sm:text-sm transition-transform duration-300" aria-hidden="true"></i>
                 </button>
-                <a href="https://github.com/mavefka/yuyemekhane" target="_blank" rel="noopener noreferrer" aria-label="GitHub Projesi" class="header-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-textSecondary hover:text-white bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.09] transition active:scale-95">
-                    <i class="fa-brands fa-github text-lg" aria-hidden="true"></i>
+                <a href="https://github.com/mavefka/yuyemekhane" target="_blank" rel="noopener noreferrer" aria-label="GitHub Projesi" class="header-icon-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-textSecondary hover:text-white bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.09] transition active:scale-95">
+                    <i class="fa-brands fa-github text-base sm:text-lg" aria-hidden="true"></i>
                 </a>
             </div>
         </div>
     </header>
 
     <!-- Main Content Container -->
-    <main class="flex-grow w-full max-w-6xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 pb-28">
+    <main class="flex-grow w-full max-w-6xl mx-auto px-3 sm:px-6 pt-2.5 sm:pt-5 pb-24 sm:pb-28">
 
         <!-- Independent Volunteer Notice Banner -->
-        <div id="infoBox" class="amoled-pill rounded-2xl px-3.5 sm:px-4 py-2.5 mb-4 sm:mb-6 flex justify-between items-center gap-3 text-[11px] sm:text-xs text-textSecondary transition-all duration-300">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-6 h-6 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-white shrink-0">
-                    <i class="fa-solid fa-graduation-cap text-[11px]" aria-hidden="true"></i>
+        <div id="infoBox" class="amoled-pill rounded-2xl px-3 sm:px-4 py-2 mb-2.5 sm:mb-5 flex justify-between items-center gap-2.5 text-[11px] sm:text-xs text-textSecondary transition-all duration-300">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-white shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-[10px] sm:text-[11px]" aria-hidden="true"></i>
                 </span>
                 <span class="leading-snug text-zinc-300">Bu proje üniversiteden bağımsızdır ve gönüllü öğrenciler tarafından geliştirilmektedir.</span>
             </div>
-            <button type="button" id="closeInfoBtn" aria-label="Bilgi kutusunu kapat" class="w-7 h-7 rounded-full flex items-center justify-center text-textMuted hover:text-white hover:bg-white/[0.08] transition shrink-0">
-                <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+            <button type="button" id="closeInfoBtn" aria-label="Bilgi kutusunu kapat" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-textMuted hover:text-white hover:bg-white/[0.08] transition shrink-0">
+                <i class="fa-solid fa-xmark text-[11px] sm:text-xs" aria-hidden="true"></i>
             </button>
         </div>
 
         <!-- Bento Grid: Menu dictates natural height; Announcements matches its exact top & bottom on desktop -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
 
-            <!-- SECTION 1: CAFETERIA MENU (Natural fit, never scrolls internally) -->
-            <section id="menuSection" aria-labelledby="dayTitle" class="lg:col-span-7 amoled-card rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 flex lg:flex flex-col lg:min-h-[540px]">
+            <!-- SECTION 1: CAFETERIA MENU (Compact Single-Screen Mobile Card) -->
+            <section id="menuSection" aria-labelledby="dayTitle" class="lg:col-span-7 amoled-card rounded-[22px] sm:rounded-[28px] p-4 sm:p-6 flex lg:flex flex-col lg:min-h-[480px]">
 
-                <!-- Top Row: Day Header + Actions -->
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4 sm:mb-5 shrink-0">
+                <!-- Top Row: Day Title + Date Pill + Total Calorie Pill -->
+                <div class="flex items-start justify-between gap-2.5 mb-2.5 sm:mb-4 shrink-0">
                     <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span id="relativeDayBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white text-black tracking-wide">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <h2 id="dayTitle" class="text-base sm:text-xl font-bold capitalize tracking-tight text-white leading-tight">
+                                Yükleniyor...
+                            </h2>
+                            <span id="fullDateSubtext" class="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.08] text-[10px] sm:text-[11px] text-textSecondary font-medium tabular-nums">...</span>
+                            <span id="relativeDayBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white text-black tracking-wide">
                                 Bugün
                             </span>
-                            <span class="text-[11px] sm:text-xs text-textMuted font-medium" id="fullDateSubtext">...</span>
                         </div>
-                        <h2 id="dayTitle" class="text-lg sm:text-2xl font-bold capitalize tracking-tight text-white leading-snug">
-                            Yükleniyor...
-                        </h2>
+                        <p class="text-[10px] sm:text-[11px] text-textMuted mt-0.5 leading-snug">Menü içeriği son anda değişebilir · Detay için yemeğe dokunun</p>
                     </div>
 
-                    <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 min-w-0">
-                        <!-- Minimalist Comments & Rating Button -->
-                        <button type="button" id="openCommentsBtn" aria-label="Öğün yorumları ve puanı" class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full bg-[#070709] hover:bg-[#121218] border border-white/[0.1] text-xs font-medium text-textSecondary hover:text-white flex items-center gap-1.5 transition active:scale-95 shrink-0 whitespace-nowrap">
-                            <i class="fa-regular fa-comment text-xs" aria-hidden="true"></i>
-                            <span>Yorumlar</span>
-                            <span id="menuCommentsCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/[0.08] text-textSecondary leading-none">0</span>
-                            <span id="menuCommentsAvgBadge" class="rating-badge-amber inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 leading-none">
-                                <i class="fa-solid fa-star text-[8px] text-amber-400" aria-hidden="true"></i>
-                                <span id="menuCommentsAvgText">—/5</span>
-                            </span>
-                        </button>
-
-                        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                            <!-- Share / Copy Menu Button -->
-                            <button type="button" id="copyMenuBtn" aria-label="Günün menüsünü kopyala" class="h-9 sm:h-10 w-9 sm:w-auto sm:px-3.5 rounded-full bg-[#070709] hover:bg-[#121218] border border-white/[0.1] text-xs font-medium text-textSecondary hover:text-white flex items-center justify-center gap-1.5 transition active:scale-95 shrink-0 whitespace-nowrap">
-                                <i class="fa-regular fa-copy text-xs" aria-hidden="true"></i>
-                                <span class="hidden sm:inline">Paylaş</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <!-- AI Evaluation Icon-Only Button (Left of Calorie Pill) -->
+                        <div class="relative shrink-0">
+                            <button type="button" id="aiButton" aria-expanded="false" aria-controls="aiMenu" aria-label="Yapay Zekaya Sor" title="Yapay Zeka Analizi" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white text-black hover:bg-zinc-200 font-semibold flex items-center justify-center shadow-md transition active:scale-95">
+                                <i class="fa-solid fa-wand-magic-sparkles text-[11px] sm:text-xs" aria-hidden="true"></i>
                             </button>
-
-                            <!-- AI Evaluation Dropdown Container -->
-                            <div class="relative shrink-0">
-                                <button type="button" id="aiButton" aria-expanded="false" aria-controls="aiMenu" aria-label="Yapay Zekaya Sor" class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-semibold text-xs flex items-center justify-center gap-1.5 shadow-lg transition active:scale-95 whitespace-nowrap">
-                                    <i class="fa-solid fa-wand-magic-sparkles text-xs" aria-hidden="true"></i>
-                                    <span>AI<span class="hidden sm:inline"> Analiz</span></span>
-                                </button>
 
                             <div id="aiMenu" class="absolute right-0 top-full mt-2 w-60 sm:w-64 rounded-2xl bg-[#040406] text-textMain border border-white/[0.14] shadow-[0_20px_50px_rgba(0,0,0,0.95)] p-2 z-50 origin-top-right transition-all duration-200 opacity-0 scale-95 -translate-y-1 pointer-events-none" style="transition-timing-function: var(--spring-easing);">
                                 <div class="px-3 py-2 border-b border-white/[0.08] mb-1">
@@ -872,56 +875,68 @@
                                 </button>
                             </div>
                         </div>
+
+                        <div id="calorieBadgePill" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 h-7 sm:h-8 rounded-xl bg-[#07070a] border border-white/[0.09] text-white" title="Toplam öğün enerjisi">
+                            <i class="fa-solid fa-fire-flame-curved text-[11px] sm:text-xs text-orange-400" aria-hidden="true"></i>
+                            <span id="totalCalories" class="font-bold text-xs sm:text-sm tracking-tight tabular-nums whitespace-nowrap">0 kcal</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Segmented Meal Switcher (Apple Pill Style) -->
-                <div id="mealSelector" role="tablist" aria-label="Öğün Seçimi" class="relative grid grid-cols-2 p-1.5 bg-[#000000] rounded-full mb-4 sm:mb-5 border border-white/[0.09] shrink-0">
-                    <div id="mealIndicator" class="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] bg-white rounded-full shadow-md transition-transform duration-300" style="transition-timing-function: var(--spring-easing);"></div>
+                <!-- Compact Segmented Meal Switcher -->
+                <div id="mealSelector" role="tablist" aria-label="Öğün Seçimi" class="relative grid grid-cols-2 p-1 bg-[#000000] rounded-full mb-3 sm:mb-4 border border-white/[0.09] shrink-0">
+                    <div id="mealIndicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-white rounded-full shadow-md transition-transform duration-300" style="transition-timing-function: var(--spring-easing);"></div>
 
-                    <button type="button" role="tab" aria-selected="true" id="mealBtn-ogle" class="relative z-10 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-black transition-colors duration-200 flex items-center justify-center gap-2">
-                        <i class="fa-regular fa-sun text-xs" aria-hidden="true"></i>
+                    <button type="button" role="tab" aria-selected="true" id="mealBtn-ogle" class="relative z-10 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-semibold text-black transition-colors duration-200 flex items-center justify-center gap-1.5">
+                        <i class="fa-regular fa-sun text-[11px]" aria-hidden="true"></i>
                         <span>Öğle Yemeği</span>
                     </button>
-                    <button type="button" role="tab" aria-selected="false" id="mealBtn-aksam" class="relative z-10 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-textSecondary hover:text-white transition-colors duration-200 flex items-center justify-center gap-2">
-                        <i class="fa-regular fa-moon text-xs" aria-hidden="true"></i>
+                    <button type="button" role="tab" aria-selected="false" id="mealBtn-aksam" class="relative z-10 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-semibold text-textSecondary hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5">
+                        <i class="fa-regular fa-moon text-[11px]" aria-hidden="true"></i>
                         <span>Akşam Yemeği</span>
                     </button>
                 </div>
 
-                <!-- Food Items List (Natural fit, never scrolls internally) -->
-                <ul id="foodList" class="flex-1 flex flex-col gap-3 min-h-[260px]"></ul>
+                <!-- Unified Compact Food Items List (Hairline Dividers) -->
+                <ul id="foodList" class="flex-1 flex flex-col divide-y divide-white/[0.07] rounded-2xl border border-white/[0.07] bg-[#050507]/70 overflow-hidden"></ul>
 
-                <!-- Calorie & Nutrition Footer Card (Pinned to bottom via mt-auto) -->
-                <div class="mt-6 pt-4 border-t border-white/[0.08] shrink-0">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div id="calorieIconBox" class="w-10 h-10 rounded-2xl bg-[#07070a] border border-white/[0.09] flex items-center justify-center text-white shrink-0">
-                                <i class="fa-solid fa-fire-flame-curved text-sm text-orange-400" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <div class="text-[11px] font-medium text-textSecondary">Toplam Öğün Enerjisi</div>
-                                <div class="flex items-baseline gap-2 flex-wrap">
-                                    <span id="totalCalories" class="font-extrabold text-lg sm:text-xl text-white tracking-tight">0 kcal</span>
-                                    <span id="calorieContextText" class="text-[11px] text-textMuted">• Günlük referansın %0'ı</span>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Compact Card Action Bar (Yorumlar, Alerjenler, Paylaş) -->
+                <div class="mt-3 sm:mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <!-- Comments & Rating Button -->
+                        <button type="button" id="openCommentsBtn" aria-label="Öğün yorumları ve puanı" class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-[#070709] hover:bg-[#121218] border border-white/[0.1] text-[11px] sm:text-xs font-medium text-textSecondary hover:text-white flex items-center gap-1.5 transition active:scale-95 shrink-0 whitespace-nowrap">
+                            <i class="fa-regular fa-comment text-[11px]" aria-hidden="true"></i>
+                            <span>Yorumlar</span>
+                            <span id="menuCommentsCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/[0.08] text-textSecondary leading-none">0</span>
+                            <span id="menuCommentsAvgBadge" class="rating-badge-amber inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 leading-none">
+                                <i class="fa-solid fa-star text-[8px] text-amber-400" aria-hidden="true"></i>
+                                <span id="menuCommentsAvgText">—/5</span>
+                            </span>
+                        </button>
 
-                        <div class="w-full sm:w-32">
-                            <div class="h-2 w-full rounded-full bg-white/[0.07] overflow-hidden border border-white/[0.05]">
-                                <div id="calorieBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-300 to-orange-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
-                            </div>
-                        </div>
+                        <!-- Allergen Legend Button -->
+                        <button type="button" id="openAllergensBtn" aria-label="Alerjen Listesi (1–14)" title="Alerjen Listesi (1–14)" class="h-8 sm:h-9 px-2.5 rounded-xl bg-[#070709] hover:bg-[#121218] border border-white/[0.1] text-[11px] sm:text-xs font-medium text-textSecondary hover:text-white inline-flex items-center gap-1.5 transition active:scale-95 shrink-0">
+                            <i class="fa-solid fa-circle-info text-amber-400 text-[11px]" aria-hidden="true"></i>
+                            <span class="hidden sm:inline">Alerjenler</span>
+                            <span class="sm:hidden text-[10px] font-semibold">1–14</span>
+                        </button>
                     </div>
 
-                    <div class="mt-3 flex flex-wrap justify-between items-center gap-2 text-[11px] text-textMuted">
-                        <span><i class="fa-regular fa-clock mr-1" aria-hidden="true"></i>Son Güncelleme: <strong id="lastUpdateSpan" class="text-textSecondary font-medium">Güncelleniyor...</strong></span>
-                        <button type="button" id="openAllergensBtn" class="inline-flex items-center gap-1.5 text-textSecondary hover:text-white transition font-medium">
-                            <i class="fa-solid fa-circle-info text-amber-400 text-[11px]" aria-hidden="true"></i>
-                            <span>Alerjen Listesi (1–14)</span>
-                        </button>
+                    <!-- Share / Copy Menu Button -->
+                    <button type="button" id="copyMenuBtn" aria-label="Günün menüsünü kopyala" class="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#070709] hover:bg-[#121218] border border-white/[0.1] text-[11px] sm:text-xs font-medium text-textSecondary hover:text-white flex items-center justify-center gap-1.5 transition active:scale-95 shrink-0 whitespace-nowrap">
+                        <i class="fa-regular fa-copy text-[11px]" aria-hidden="true"></i>
+                        <span>Paylaş</span>
+                    </button>
+                </div>
+
+                <!-- Slim Progress & Meta Footer -->
+                <div class="mt-2.5 flex items-center justify-between gap-3 text-[10px] sm:text-[11px] text-textMuted shrink-0">
+                    <span class="truncate"><i class="fa-regular fa-clock mr-1" aria-hidden="true"></i>Son Güncelleme: <strong id="lastUpdateSpan" class="text-textSecondary font-medium">Güncelleniyor...</strong></span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="calorieContextText" class="hidden sm:inline text-textMuted">Günlük referansın %0'ı</span>
+                        <div class="h-1.5 w-14 sm:w-20 rounded-full bg-white/[0.08] overflow-hidden border border-white/[0.05]" title="Günlük 2000 kcal referansına oranı">
+                            <div id="calorieBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-300 to-orange-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -979,9 +994,11 @@
 
         </div>
 
-        <p class="mt-5 text-center text-[11px] text-textMuted/75 select-none">
-            Yalova Üniversitesi (YÜ) Yemekhane Günlük Yemek Menüsü ve Kampüs Duyuruları
-        </p>
+        <div class="mt-4 flex justify-center">
+            <p id="siteFooterCaption" class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/[0.08] text-center text-[10px] sm:text-[11px] text-textSecondary select-none">
+                Yalova Üniversitesi (YÜ) Yemekhane Günlük Yemek Menüsü ve Kampüs Duyuruları
+            </p>
+        </div>
     </main>
 
     <!-- Floating Bottom Pill Dock + Anchored Responsive Calendar Popup -->
@@ -1613,17 +1630,29 @@
 
             if (mealType === 'ogle') {
                 indicator.style.transform = 'translateX(0)';
-                btnOgle.className = "relative z-10 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-black transition-colors duration-200 flex items-center justify-center gap-2";
+                btnOgle.className = "relative z-10 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-semibold text-black transition-colors duration-200 flex items-center justify-center gap-1.5";
                 btnOgle.setAttribute('aria-selected', 'true');
-                btnAksam.className = "relative z-10 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-textSecondary hover:text-white transition-colors duration-200 flex items-center justify-center gap-2";
+                btnAksam.className = "relative z-10 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-semibold text-textSecondary hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5";
                 btnAksam.setAttribute('aria-selected', 'false');
             } else {
                 indicator.style.transform = 'translateX(100%)';
-                btnAksam.className = "relative z-10 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-black transition-colors duration-200 flex items-center justify-center gap-2";
+                btnAksam.className = "relative z-10 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-semibold text-black transition-colors duration-200 flex items-center justify-center gap-1.5";
                 btnAksam.setAttribute('aria-selected', 'true');
-                btnOgle.className = "relative z-10 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold text-textSecondary hover:text-white transition-colors duration-200 flex items-center justify-center gap-2";
+                btnOgle.className = "relative z-10 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-semibold text-textSecondary hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5";
                 btnOgle.setAttribute('aria-selected', 'false');
             }
+        }
+
+        function getTurkishPercentSuffix(n) {
+            const mod10 = n % 10;
+            const mod100 = n % 100;
+            if (mod100 === 0 || mod10 === 6 || mod10 === 9 || mod100 === 10 || mod100 === 30) return "'u";
+            if (mod10 === 0 && (mod100 === 40 || mod100 === 60 || mod100 === 90)) return "'ı";
+            if (mod10 === 0 && (mod100 === 20 || mod100 === 50 || mod100 === 70 || mod100 === 80)) return "'si";
+            if (mod10 === 3 || mod10 === 4) return "'ü";
+            if (mod10 === 2 || mod10 === 7) return "'si";
+            if (mod10 === 1 || mod10 === 5 || mod10 === 8) return "'i";
+            return "'i";
         }
 
         // --- Render Cafeteria Menu ---
@@ -1665,10 +1694,10 @@
                 const canJumpMonday = nextMonday.getTime() <= maxDate.getTime();
 
                 const li = document.createElement('li');
-                li.className = "animate-item py-12 px-4 rounded-3xl bg-[#050507] border border-white/[0.07] text-center flex flex-col items-center justify-center gap-3.5 my-auto flex-1";
+                li.className = "animate-item py-10 px-4 text-center flex flex-col items-center justify-center gap-3 my-auto flex-1";
                 li.innerHTML = `
-                    <div class="w-12 h-12 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-textSecondary">
-                        <i class="fa-solid fa-mug-hot text-lg" aria-hidden="true"></i>
+                    <div class="w-11 h-11 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-textSecondary">
+                        <i class="fa-solid fa-mug-hot text-base" aria-hidden="true"></i>
                     </div>
                     <div>
                         <div class="font-semibold text-white text-sm">Hafta Sonu Tatili</div>
@@ -1709,10 +1738,10 @@
 
                         const li = document.createElement('li');
                         li.style.setProperty('--stagger', index);
-                        li.className = "animate-item group rounded-[18px] sm:rounded-[20px] bg-[#050507] hover:bg-[#0c0c12] border border-white/[0.08] hover:border-white/[0.15] p-3.5 sm:p-4 transition-colors duration-200";
+                        li.className = "animate-item group px-3 sm:px-4 py-2.5 sm:py-3 hover:bg-white/[0.03] transition-colors duration-150";
 
                         const ingredientPillsHTML = ingredientItems
-                            .map(ing => `<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.05] text-zinc-300 border border-white/[0.08]">${escapeHTML(ing)}</span>`)
+                            .map(ing => `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/[0.05] text-zinc-300 border border-white/[0.08]">${escapeHTML(ing)}</span>`)
                             .join('');
 
                         let allergenBadgesHTML = '';
@@ -1720,13 +1749,12 @@
                             if (allergenIds.length > 0) {
                                 allergenBadgesHTML = allergenIds.map(id => {
                                     const info = allergensCatalog[id];
-                                    return `<button type="button" data-allergen-id="${escapeHTML(id)}" title="${escapeHTML(info.name)}: ${escapeHTML(info.desc)}" class="allergen-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition active:scale-95">
-                                        <span class="allergen-chip-num w-3.5 h-3.5 rounded-full bg-amber-400/20 text-amber-200 text-[9px] font-bold inline-flex items-center justify-center leading-none">${escapeHTML(id)}</span>
+                                    return `<button type="button" data-allergen-id="${escapeHTML(id)}" title="Alerjen #${escapeHTML(id)} – ${escapeHTML(info.name)}: ${escapeHTML(info.desc)}" class="allergen-chip inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition active:scale-95 leading-none">
                                         <span>${escapeHTML(info.name)}</span>
                                     </button>`;
                                 }).join('');
                             } else {
-                                allergenBadgesHTML = `<span class="allergen-none-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                                allergenBadgesHTML = `<span class="allergen-none-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 leading-none">
                                     <i class="fa-solid fa-check text-[8px]" aria-hidden="true"></i>
                                     <span>Alerjen yok</span>
                                 </span>`;
@@ -1744,15 +1772,15 @@
                                     </button>`;
                                 }).join('');
                                 drawerAllergenHTML = `
-                                    <div class="${hasIngredients ? 'mt-3 pt-3 border-t border-white/[0.06]' : ''}">
-                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-2">Alerjen İçeriği</div>
+                                    <div class="${hasIngredients ? 'mt-2.5 pt-2.5 border-t border-white/[0.06]' : ''}">
+                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-1.5">Alerjen İçeriği</div>
                                         <div class="flex flex-wrap gap-1.5">${detailItems}</div>
                                     </div>
                                 `;
                             } else {
                                 drawerAllergenHTML = `
-                                    <div class="${hasIngredients ? 'mt-3 pt-3 border-t border-white/[0.06]' : ''}">
-                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-1.5">Alerjen İçeriği</div>
+                                    <div class="${hasIngredients ? 'mt-2.5 pt-2.5 border-t border-white/[0.06]' : ''}">
+                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-1">Alerjen İçeriği</div>
                                         <p class="text-[11px] text-emerald-300 font-medium flex items-center gap-1.5">
                                             <i class="fa-solid fa-circle-check text-[10px]" aria-hidden="true"></i>
                                             <span>Alerjen içermediği doğrulandı.</span>
@@ -1762,43 +1790,48 @@
                             }
                         } else if (hasIngredients) {
                             drawerAllergenHTML = `
-                                <div class="mt-3 pt-3 border-t border-white/[0.06]">
+                                <div class="mt-2.5 pt-2.5 border-t border-white/[0.06]">
                                     <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-1">Alerjen İçeriği</div>
                                     <p class="text-[11px] text-textMuted">Alerjen bilgisi henüz girilmemiş.</p>
                                 </div>
                             `;
                         }
 
+                        const shortLabel = visuals.label === 'Başlangıç / Çorba' ? 'Çorba' : visuals.label;
+
                         li.innerHTML = `
-                            <div class="flex justify-between items-start gap-2.5 sm:gap-3 ${hasDrawerContent ? 'cursor-pointer select-none' : ''}">
-                                <div class="flex items-start gap-3 min-w-0">
-                                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl border flex items-center justify-center shrink-0 mt-0.5 ${visuals.accent}">
-                                        <i class="fa-solid ${visuals.icon} text-xs sm:text-sm" aria-hidden="true"></i>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="font-semibold text-sm sm:text-[15px] text-white tracking-tight leading-snug break-words">${formattedName}</div>
-                                        <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                                            <span class="text-[10px] sm:text-[11px] text-textMuted font-medium">${visuals.label}</span>
-                                            ${hasIngredients ? `
-                                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/[0.05] group-hover:bg-white/[0.09] text-textSecondary border border-white/[0.07] inline-flex items-center gap-1 transition">
-                                                    <span>İçindekiler</span>
-                                                    <i class="fa-solid fa-chevron-down text-[8px] transition-transform duration-200 ing-chevron" aria-hidden="true"></i>
-                                                </span>
-                                            ` : ''}
-                                            ${allergenBadgesHTML}
+                            <div class="flex items-center justify-between gap-2 ${hasDrawerContent ? 'cursor-pointer select-none' : ''}">
+                                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border flex items-center justify-center shrink-0 ${visuals.accent}">
+                                        <i class="fa-solid ${visuals.icon} text-[11px] sm:text-xs" aria-hidden="true"></i>
+                                    </span>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="font-semibold text-[13.5px] sm:text-[15px] text-white tracking-tight leading-snug break-words">${formattedName}</span>
+                                            <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-white/[0.05] text-textMuted border border-white/[0.06] leading-none">${shortLabel}</span>
                                         </div>
+                                        ${allergenBadgesHTML ? `
+                                            <div class="flex items-center gap-1 mt-1 flex-wrap">
+                                                ${allergenBadgesHTML}
+                                            </div>
+                                        ` : ''}
                                     </div>
                                 </div>
-                                <div class="shrink-0 text-right">
-                                    <span class="inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-white/[0.06] text-white border border-white/[0.08] whitespace-nowrap">
+                                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                                    <span class="inline-flex items-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-white/[0.06] text-zinc-200 border border-white/[0.08] tabular-nums whitespace-nowrap">
                                         ${safeCal} kcal
                                     </span>
+                                    ${hasDrawerContent ? `
+                                        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-textMuted group-hover:text-white group-hover:bg-white/[0.06] transition" aria-hidden="true">
+                                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 ing-chevron"></i>
+                                        </span>
+                                    ` : ''}
                                 </div>
                             </div>
                             ${hasDrawerContent ? `
-                                <div class="ingredients-drawer hidden mt-3 pt-3 border-t border-white/[0.06]">
+                                <div class="ingredients-drawer hidden mt-2.5 pt-2.5 border-t border-white/[0.06]">
                                     ${hasIngredients ? `
-                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-2">İçindekiler (${ingredientItems.length} bileşen)</div>
+                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-textMuted mb-1.5">İçindekiler (${ingredientItems.length} bileşen)</div>
                                         <div class="flex flex-wrap gap-1.5">
                                             ${ingredientPillsHTML}
                                         </div>
@@ -1833,7 +1866,7 @@
                 } else {
                     const mealText = currentMeal === 'ogle' ? 'Öğle' : 'Akşam';
                     listEl.innerHTML = `
-                        <li class="animate-item py-12 px-4 rounded-3xl bg-[#050507] border border-white/[0.07] text-center flex flex-col items-center justify-center gap-2 my-auto flex-1">
+                        <li class="animate-item py-10 px-4 text-center flex flex-col items-center justify-center gap-2 my-auto flex-1">
                             <i class="fa-regular fa-calendar-xmark text-xl text-textMuted" aria-hidden="true"></i>
                             <span class="text-xs sm:text-sm font-medium text-textSecondary">Bu tarihe ait ${mealText} yemeği menüsü henüz yayınlanmamış.</span>
                         </li>`;
@@ -1842,7 +1875,7 @@
 
             document.getElementById('totalCalories').innerText = `${totalCal} kcal`;
             const dailyPercent = Math.min(100, Math.round((totalCal / 2000) * 100));
-            document.getElementById('calorieContextText').innerText = `• Günlük 2000 kcal referansının %${dailyPercent}'i`;
+            document.getElementById('calorieContextText').innerText = `Günlük referansın %${dailyPercent}${getTurkishPercentSuffix(dailyPercent)}`;
             document.getElementById('calorieBar').style.width = `${dailyPercent}%`;
 
             syncCommentsForCurrentSlot();
@@ -2297,15 +2330,15 @@
                 menuSec.classList.add('flex');
                 annSec.classList.add('hidden');
                 annSec.classList.remove('flex');
-                btnMenu.className = "w-11 h-8 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-black shadow-sm flex items-center justify-center";
-                btnAnn.className = "w-11 h-8 rounded-full text-xs font-semibold transition-all duration-200 text-textSecondary hover:text-white flex items-center justify-center";
+                btnMenu.className = "w-10 h-7 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-black shadow-sm flex items-center justify-center";
+                btnAnn.className = "w-10 h-7 rounded-full text-xs font-semibold transition-all duration-200 text-textSecondary hover:text-white flex items-center justify-center";
             } else {
                 menuSec.classList.add('hidden');
                 menuSec.classList.remove('flex');
                 annSec.classList.remove('hidden');
                 annSec.classList.add('flex');
-                btnAnn.className = "w-11 h-8 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-black shadow-sm flex items-center justify-center";
-                btnMenu.className = "w-11 h-8 rounded-full text-xs font-semibold transition-all duration-200 text-textSecondary hover:text-white flex items-center justify-center";
+                btnAnn.className = "w-10 h-7 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-black shadow-sm flex items-center justify-center";
+                btnMenu.className = "w-10 h-7 rounded-full text-xs font-semibold transition-all duration-200 text-textSecondary hover:text-white flex items-center justify-center";
             }
         }
 
