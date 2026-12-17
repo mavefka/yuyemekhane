@@ -7,6 +7,7 @@ from urllib.parse import urljoin, unquote, urlparse
 import re
 import base64
 import hashlib
+import sys
 
 # SSL sertifika uyarılarını gizle
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -557,8 +558,11 @@ def fetch_and_combine_menus():
                 return ""
         return ""
 
+    skip_comments = "--skip-comments" in sys.argv
     reserved_author_re = re.compile(r'\b(admin|y[öo]netici|rekt[öo]rl[üu]k|moderat[öo]r|sks\s*daire|sistem|resmi\s*hesap)\b', re.IGNORECASE)
-    target_comment_dates = [(now_dt + timedelta(days=d)).strftime("%Y-%m-%d") for d in range(-7, 15)]
+    target_comment_dates = [] if skip_comments else [(now_dt + timedelta(days=d)).strftime("%Y-%m-%d") for d in range(-7, 15)]
+    if skip_comments:
+        print("Yorum senkronizasyonu (--skip-comments) atlandı; mevcut arşiv korundu.")
 
     for c_date in target_comment_dates:
         for meal_key in ("ogle", "aksam"):

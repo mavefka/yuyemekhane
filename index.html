@@ -3237,6 +3237,11 @@
                     method: 'POST',
                     body: JSON.stringify(commentObj)
                 });
+                if (postResp.status === 429) {
+                    const rateErr = new Error("Çok fazla istek yapıldı, lütfen 1 dakika bekleyip tekrar deneyin.");
+                    rateErr.isUserMessage = true;
+                    throw rateErr;
+                }
                 if (!postResp.ok) throw new Error("Gönderim başarısız");
 
                 if (submittedLocalDataUrl && commentObj.img) {
@@ -3262,12 +3267,13 @@
                 statusEl.textContent = "✓ Yorumun yayınlandı!";
                 showToast("Yorumun yayınlandı!");
             } catch (err) {
+                const errMsg = (err && err.isUserMessage && err.message) ? err.message : "Bağlantı hatası, tekrar deneyin.";
                 if (popupErrEl) {
-                    popupErrEl.textContent = "Bağlantı hatası, tekrar deneyin.";
+                    popupErrEl.textContent = errMsg;
                     popupErrEl.classList.remove('hidden');
                 }
                 statusEl.className = "text-[11px] text-rose-400";
-                statusEl.textContent = "Bağlantı hatası, tekrar deneyin.";
+                statusEl.textContent = errMsg;
             } finally {
                 submitBtn.disabled = false;
             }
