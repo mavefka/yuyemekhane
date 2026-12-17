@@ -406,6 +406,7 @@ def fetch_and_combine_menus():
 
     now_dt = datetime.now()
     now_ms = int(now_dt.timestamp() * 1000)
+    fetched_fresh_menus = bool(combined_database)
 
     # Geçmiş günlerin menülerini (son 14 gün + gelecek 45 gün) mevcut veri.json'dan koru
     valid_menu_dates = {(now_dt + timedelta(days=d)).strftime("%Y-%m-%d") for d in range(-14, 45)}
@@ -695,7 +696,11 @@ def fetch_and_combine_menus():
             elif slot_key in comments_archive:
                 del comments_archive[slot_key]
 
-    guncel_zaman = datetime.now().strftime("%d.%m.%Y")
+    if fetched_fresh_menus:
+        guncel_zaman = datetime.now().strftime("%d.%m.%Y")
+    else:
+        guncel_zaman = old_data.get("last_updated") or datetime.now().strftime("%d.%m.%Y")
+        print("UYARI: Yeni menü verisi çekilemedi (WAF/bağlantı engeli); mevcut menü ve son güncelleme tarihi korundu.")
 
     final_output = {
         "last_updated": guncel_zaman,
