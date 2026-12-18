@@ -1593,6 +1593,23 @@
     },
     "announcements": [
         {
+            "title": "02.12.2026 Tarihli Resmi Gazetede Yayımlanan Öğretim Elemanı İlanı Ön Değerlendirme Sonuçları",
+            "date": "18 Aralık 2026 Cuma",
+            "category": "Genel Duyuru",
+            "url": "https://personel.yalova.edu.tr/Page/Duyuru/02122026-tarihli-resmi-gazetede-yayimlanan-ogretim-elemani-ilani-on-degerlendirme-sonuclari",
+            "original_url": "https://yalova.edu.tr/Page/Duyuru/02122026-tarihli-resmi-gazetede-yayimlanan-ogretim-elemani-ilani-on-degerlendirme-sonuclari",
+            "summary": "02.12.2026 Tarihli Resmi Gazetede Yayımlanan Öğretim Elemanı İlanı Ön Değerlendirme Sonuçları yayımlanmıştır adaylar aşağıdaki linkten kimlik bilgileri ile ulaşabilir....",
+            "content_html": "<p><em>02.12.2026 Tarihli Resmi Gazetede Yayımlanan Öğretim Elemanı İlanı Ön Değerlendirme Sonuçları yayımlanmıştır adaylar aşağıdaki linkten kimlik bilgileri ile ulaşabilir.</em></p>\n<p><a href=\"https://sonuc.yalova.edu.tr/Sorgu/Index\" rel=\"noopener noreferrer\" target=\"_blank\">https://sonuc.yalova.edu.tr/Sorgu/Index</a></p>",
+            "attachments": [
+                {
+                    "label": "https://sonuc.yalova.edu.tr/Sorgu/Index",
+                    "url": "https://sonuc.yalova.edu.tr/Sorgu/Index",
+                    "type": "link"
+                }
+            ],
+            "images": []
+        },
+        {
             "title": "2026-2027 Kısmi Zamanlı Öğrenci Başvuruları Başladı",
             "date": "8 Aralık 2026 Salı",
             "category": "SKS & Kampüs",
@@ -1730,17 +1747,6 @@
             "original_url": "https://yalova.edu.tr/Page/Duyuru/onemli-duyuru-sinav-yeri-bilgilendirmesi",
             "summary": "ÜSD136 – Zero Waste dersi kapsamında, 13 Kasım Cuma günü saat 15.00'te gerçekleştirilecek ÜSD sınavının derslik bilgileri güncellenmiştir. Sınav, Mühendislik...",
             "content_html": "<p>ÜSD136 – Zero Waste dersi kapsamında, 13 Kasım Cuma günü saat 15.00'te gerçekleştirilecek ÜSD sınavının derslik bilgileri güncellenmiştir.</p>\n<p>Sınav, Mühendislik Fakültesi'nde gerçekleştirilecek olup sınav salonları aşağıdaki şekilde belirlenmiştir:</p>\n<p>D310 – D311<br/>\r\nD305 – D306<br/>\r\nDers sorumlusu Doç. Dr. Hatice Aylin Karahan Toprakçı ve gözetmenlerimiz Arş. Gör. Neslihan Sogur ile Arş. Gör. Kübra Al eşliğinde gerçekleştirilecek sınav için öğrencilerimizin belirtilen dersliklerde hazır bulunmaları gerekmektedir.</p>\n<p>Dikkat: Fakülte değişikliği bulunmamaktadır. Yalnızca sınav derslikleri güncellenmiştir.</p>\n<p>Tüm öğrencilerimize önemle duyurulur.</p>",
-            "attachments": [],
-            "images": []
-        },
-        {
-            "title": "Önemli Duyuru – Sınavı Yeri Değişikliği",
-            "date": "12 Kasım 2026 Perşembe",
-            "category": "Öğrenci İşleri",
-            "url": "https://yalova.edu.tr/Page/Duyuru/onemli-duyuru-sinavi-yeri-degisikligi",
-            "original_url": "https://yalova.edu.tr/Page/Duyuru/onemli-duyuru-sinavi-yeri-degisikligi",
-            "summary": "ÜSD149 – Etkili Zaman Yönetimi dersi kapsamında, 13 Kasım Cuma günü saat 15.00'te gerçekleştirilecek ÜSD dersinin sınav yeri, öğrenci kapasitesi nedeniyle...",
-            "content_html": "<p>ÜSD149 – Etkili Zaman Yönetimi dersi kapsamında, 13 Kasım Cuma günü saat 15.00'te gerçekleştirilecek ÜSD dersinin sınav yeri, öğrenci kapasitesi nedeniyle değiştirilmiştir.</p>\n<p>Daha önce Mühendislik Fakültesi olarak belirlenen sınav yeri, öğrenci sayısının fazla olması sebebiyle İktisadi ve İdari Bilimler Fakültesi 308 ve 309 numaralı sınıflar olarak güncellenmiştir.</p>\n<p>Ders sorumlusu Doç. Dr. Mithat Çelebi ve gözetmenlerimiz Arş. Gör. Ali Seven ile Arş. Gör. Dr. Abdulkadir Orak eşliğinde gerçekleştirilecek sınav için öğrencilerimizin belirtilen sınıflarda hazır bulunmaları önemle rica olunur.</p>\n<p>Tüm öğrencilerimizin dikkatine!</p>\n<p>Lütfen sınav günü herhangi bir mağduriyet yaşamamak adına yeni sınav yerini dikkate alınız.</p>",
             "attachments": [],
             "images": []
         }
